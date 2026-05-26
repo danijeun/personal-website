@@ -1,0 +1,36 @@
+---
+title: "A photo album that turns on like an old television."
+kicker: "Personal"
+dek: "Thirty six images, one short caption each, opened by a retro TV intro. Mobile first, no backend, no scroll feed."
+year: 2025
+role: "Solo"
+stack: ["React 19", "Vite", "Anime.js", "CSS"]
+links:
+  github: "https://github.com/danijeun/digital-postcards"
+  live: "https://danijeun.github.io/digital-postcards/"
+status: "shipped"
+featured: false
+order: 10
+pullQuote: "Instagram is a feed. A postcard is a single thing you hand to one person. The app is built around that difference."
+whatBroke: "<em>Daniel: the mobile garage door fix is a real story. Also worth telling: an entire music feature got cut.</em>"
+---
+
+A photo collection that wants to feel like a stack of paper postcards. One image. One short line under it. No comments, no likes, no infinite scroll. The whole thing is hardcoded into the source.
+
+## The intro
+
+When the page loads, the screen is black. A scan line passes down it. The TV turns on, complete with a static noise overlay and a chromatic aberration channel switch effect. The title animates letter by letter using Anime.js. Then the first postcard appears.
+
+The intro is the whole charm. It's also the thing that broke first on real iPhones, because mobile browsers handle SVG noise filters and chromatic aberration in ways that are technically correct and visually catastrophic. The desktop and mobile animation paths are now different on purpose. SVG noise becomes a CSS gradient pattern. The aberration effect gets disabled. The animation intervals get stretched. GPU hints get added in the places that matter.
+
+## The deck
+
+Thirty six postcards. The captions are short, sometimes funny, sometimes a place. "Eat is good." "No more yellow taxis." "Gran Vía?" Each one is paired with a single photo. The order shuffles on every load so the same photo doesn't always come second.
+
+Swipe on mobile, arrow keys on desktop. No router, no state library, no auth, no backend.
+
+<Sidebar title="What I'd do differently">
+The captions are part of an array in `src/data/postcards.js`. That's fine for thirty six. It would not be fine for three hundred. If the album ever grows, the source of truth should be a folder of markdown files, not a JavaScript module. There was also a music feature in an earlier version, paired to each postcard, that got cut for being more distracting than additive.
+</Sidebar>
+
+Live on GitHub Pages. Tiny by design.

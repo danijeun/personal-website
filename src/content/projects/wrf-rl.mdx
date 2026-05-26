@@ -1,31 +1,33 @@
 ---
 title: "Tuning a weather simulation with reinforcement learning."
 kicker: "Research"
-dek: "A neural surrogate stands in for a fourteen hour WRF run; the SAC agent calls the real sim only when it's confident."
+dek: "A neural surrogate stands in for a fourteen hour WRF run. The SAC agent searches on the surrogate, then commits to one real simulation per iteration."
 year: 2026
-role: "Capstone team, NJIT"
+role: "Capstone team of four, NJIT DS 493"
 stack: ["Python", "PyTorch", "WRF Solar", "SAC", "Latin Hypercube Sampling"]
 links:
-  github: "https://github.com/danijeun/wrf-visualization-app"
+  github: "https://github.com/danijeun/Surrogate-Assisted-Soft-Actor-Critic-for-Steering-WRF-Solar-Microphysics-Parameters"
 status: "in_progress"
 featured: false
 order: 4
-pullQuote: "Each WRF simulation takes fourteen hours. The agent could not afford to be wrong."
-whatBroke: "<em>Daniel: this section needs the honest version of the surrogate failure modes. The Capstone team has the data.</em>"
+pullQuote: "Eighty six WRF runs in total. Twenty for the bootstrap, sixty six guided by the agent. Best RMSE 65.05 watts per square meter."
+whatBroke: "<em>Daniel: Run 1 entropy collapse (alpha dropped from 0.200 to 0.00017 because the alpha learning rate was too aggressive). Run 3 UCB weight at 0.10 sent the agent into a low vdis region eight out of fifteen iterations. The honest journal worthy version of that is what should go here.</em>"
 ---
 
 The WRF Solar Brookhaven model is a real atmospheric physics simulation. It models how clouds affect the sunlight that reaches the ground. The case study is a single day in May 2009, when stratocumulus clouds were observed over the ARM Southern Great Plains site in Oklahoma.
 
-Two parameters control droplet behavior in those clouds. Tuning them by hand or by grid search is impractical because each simulation takes about fourteen hours on six cores.
+Two parameters control droplet behavior in those clouds: `vdis` and `beta_con`. Tuning them by hand or by grid search is impractical because each simulation costs about three hours on six MPI cores in this setup, and the original case study runs about fourteen hours wall clock.
 
 ## The surrogate idea
 
-Run a small batch of real WRF evaluations using Latin Hypercube Sampling. Use those points to train a fast neural surrogate, an MLP that maps parameter pairs to a mean squared error against the observations. The surrogate is wrong, but it is wrong cheaply. Use it as the environment for an SAC reinforcement learning agent that explores thousands of parameter combinations in seconds.
+Run a bootstrap batch of twenty real WRF evaluations using Latin Hypercube Sampling. Use those points to train a probabilistic MLP that maps parameter pairs to a mean squared error against the ARM SGP observations. The surrogate predicts a mean and a standard deviation, and that standard deviation gets baked into the reward as an upper confidence bonus.
 
-When the agent has a confident guess, run a real WRF simulation at that point. The real result joins the training data, the surrogate is refined, the agent gets smarter. Repeat.
+Then SAC trains on the surrogate. Five hundred inner gradient steps. Three hundred greedy rollouts pick the next candidate. One real WRF simulation runs at that candidate. The real result joins the training set. The surrogate is retrained. Repeat.
 
-## Why this is interesting
+## What worked, and what didn't
 
-The agent never sees the real WRF directly. It sees a neural impression of it. The impression improves every iteration. The combined system uses real compute only where it matters and pretend compute everywhere else.
+Eighty six WRF runs across the full campaign. Run 1 collapsed: the entropy temperature ran away because the alpha learning rate was too aggressive and the inner loop was too long. The fix was alpha learning rate at 3e-5 and 500 inner steps. Run 3 with a UCB weight at 0.10 pushed the agent into a degenerate low vdis corner for eight of fifteen iterations. Run 4 dropped the UCB weight to 0.02 and stabilized but did not improve on Run 3's best.
 
-This is a Capstone project. The work is being extended from a conference paper into a journal submission with the team at the NJIT Center for Big Data.
+The best run landed at `vdis = 0.2108`, `beta_con = 2.179e22`, RMSE 65.05 watts per square meter against the observed irradiance.
+
+This is the DS 493 Capstone with Husain Attarwala, Paridhi Bhardwaj, and Irfan Rathore, advised by Professor Chase Wu. The work is being extended from a conference paper into a journal submission with the team at the NJIT Center for Big Data.
