@@ -10,7 +10,7 @@ links:
   live: "https://heirloom-production-92b1.up.railway.app/"
 status: "shipped"
 featured: true
-order: 6
+order: 1
 pullQuote: "OCR can read the page. Translation can guess the meaning. Neither one knows how a word is supposed to sound in the mouth of someone who grew up with it."
 whatBroke: "Ten hours, so the git history isn't flattering. There's a commit called remove all merge conflict markers from Artifact.tsx, which means at some point I shipped a file with merge conflict markers still in it. The deploy fought back for about an hour after that: system dependencies missing from the Dockerfile, a requirements file that didn't match, a lockfile out of sync so npm ci refused to run. The interesting bug came later. Photos taken on a phone arrived rotated, because iPhones store orientation in EXIF metadata instead of in the pixels, so Claude was being handed sideways handwriting and asked to read it. Two lines to fix. An hour to work out that the model wasn't the problem."
 ---

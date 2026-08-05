@@ -211,44 +211,32 @@ Every project page reads like a feature:
 
 The "what broke / what I'd do differently" section is the anti AI tell. Every project gets one. That is where the honesty lives.
 
-### Featured projects (first cut, from GitHub data)
-Pick three for the homepage rail.
+### Project ranking (current as of August 2026)
 
-Candidates:
-- **foresee app** — AutoML platform, CSV to ML insights in 60 seconds. React + Flask + Snowflake + Gemini.
-- **fanar mcp app + fanar mcp server** — MCP architecture for an Islamic AI assistant. Hackathon. Bundle the two as one entry.
-- **lets play brisca** — Spanish card game vs AI, built in 48 hours for the Claude Builder Club Challenge.
-- **heart disease prediction** — ML model with SHAP, clinical framing.
-- **wrf visualization app** — climate data viz, ties to the Capstone research thread.
-- **digital postcards** — mobile first photo + text experience.
-- **twitter analytics dashboard** — only if there are real screenshots.
+Eleven articles ship. The homepage rail is not hardcoded any more: `src/pages/index.astro` reads the collection, filters on `featured`, and sorts by `order`. Promoting a story to the front page is a frontmatter edit, nothing else. `/projects` sorts by the same `order` field, so the list below is the single source of truth for both.
 
-Recommended featured three for the homepage rail: foresee app, fanar mcp, lets play brisca. The rest live on `/projects`.
+**On the homepage rail (`featured: true`)**
+1. **heirloom** — Claude transcribes a handwritten artifact, an elder records the words. Newest, best starred, live demo. Runs as the lead card.
+2. **wrf rl** (`Surrogate-Assisted-Soft-Actor-Critic-...`) — DS 493 Capstone. Neural surrogate plus SAC tuning a real WRF Solar simulation against ARM SGP observations. The research credential, headed for journal publication.
+3. **foresee** (`foresee-app`) — AutoML, CSV to ML report in sixty seconds. The most complete product.
+4. **njfa website** (`njfa-website`, private) — the New Jersey Fencing Alliance rebuild off Wix. The only entry where a client set the requirements. Not launched yet, so it ships `in_progress` and carries no repo link.
 
-### Full project ranking (from a deep read of the GitHub repos in personal-rag/data/github)
+**On `/projects` only**
+5. **fanar mcp** (`fanar-mcp-app` + `fanar-mcp-server`) — function calling for an LLM that lacks it, via prompt engineering. Published to npm as `@danijeun/fanar-mcp-server`. Two repos, one article.
+6. **njitfencingmemories** — alumni archive, public to read and roster only to publish. Next 16, Supabase.
+7. **rana cli** (`rana-cli`) — multi account switcher and session monitor for Claude Code. Published to npm.
+8. **lets play brisca** — 48 hour Claude Builder Club Challenge, Spanish card game against an AI that counts trump.
+9. **credit card default** (`credit-card-default-classification`) — UCI Taiwan 2005 in R, written up by a pipeline of seven Claude agents.
+10. **heart disease prediction** — UCI data, SHAP interpretability, SMOTE. The clean ML fundamentals entry.
+11. **digital postcards** — mobile first photo and text experience. The personality piece.
 
-User has confirmed: do not hide any project. Show all of them, ranked by editorial weight. The old portfolio `danijeun_web` is the only exception — it is the predecessor to this site and gets retired, not surfaced.
+**Deliberately not on the site**
+- `noir-agentic-app` — **under NDA. Do not write about it, link it, or reference it in any user facing string, including the chatbot persona block.** This is a legal constraint, not an editorial one. The RAG store was checked on 2026-08-05 and contains no noir material; if it is ever re ingested, check again.
+- `sa-i-app` — Daniel's call, kept off the site. Separately, the public repo has a committed `.env` holding a live Gmail refresh token and client secret, a Telegram bot token, and Fanar and SerpApi keys. Those want rotating and purging whether or not the project ever ships here. Do not link this repo.
+- `twitter-analytics-dashboard`, `LLM-InteractiveStreamGraph`, `wordcount` — too thin, and two have no README. Left off so they don't drag the average down. This reverses the earlier "show everything" instruction.
+- `danijeun_web` — the previous portfolio, replaced by this site. Archive or redirect the GitHub Pages copy.
 
-**Tier A — featured on the homepage rail, full article on `/projects`**
-1. **foresee app** (`foresee-app`) — AutoML, CSV to ML insights in 60 seconds. React + Flask + Snowflake + Gemini 2.5. The most ambitious project, real product, real stack. Headline of the section front.
-2. **fanar mcp** (`fanar-mcp-app` + `fanar-mcp-server`) — MCP architecture for the Fanar Islamic AI assistant, with the novel angle that it works on LLMs without native function calling, via prompt engineering. The server is published to npm as `@danijeun/fanar-mcp-server`. Bundle the two repos as one article, link both.
-3. **lets play brisca** (`lets-play-brisca`) — 48 hour Claude Builder Club Challenge. Spanish card game vs AI built entirely with Claude Sonnet 4.5. Real personality, the "missing game nights with friends" framing is the kind of detail this site lives on.
-
-**Tier B — full article on `/projects`, not on the homepage rail**
-4. **wrf rl computational steering** (`wrf-visualization-app`) — DS 493 Capstone. RL with a neural surrogate to tune a real WRF solar weather simulation against ARM SGP observations. SAC, Latin Hypercube Sampling, NJIT Wulver HPC. The serious research entry, headed for journal publication.
-5. **sa i app** (`sa-i-app`) — Fanar AI email assistant on Telegram. Two server architecture (main MCP + tools), Gmail + Calendar + web search + image gen + voice. Hackathon scope but big surface area.
-6. **heart disease prediction** (`heart-disease-prediction`) — UCI dataset, full preprocessing pipeline, SHAP interpretability, SMOTE for class imbalance. The clean ML fundamentals entry, useful for ML role applications.
-7. **digital postcards** (`digital-postcards`) — React, mobile first photo + text experience with a retro TV intro animation. Live on github pages. The personality piece.
-
-**Tier C — short cards on `/projects`, no full article unless Daniel wants one**
-8. **twitter analytics dashboard** (`twitter-analytics-dashboard`) — surface only with a real screenshot, otherwise a one line entry.
-9. **LLM interactive stream graph** (`LLM-InteractiveStreamGraph`) — needs a one paragraph note from Daniel before we know how to frame it.
-10. **wordcount** (`wordcount`) — small CRA bootstrap. Honest "early experiment" card. Good to show range without pretending it is more than it is.
-
-**Retired**
-- `danijeun_web` — the previous portfolio. Do not show. It is being replaced by this site. Once danijeun.com is live, the GitHub Pages copy can be archived or redirected.
-
-The article order on `/projects` follows the tier list. The chip filter lets visitors slice by stack tag.
+The chip filter on `/projects` lets visitors slice by stack tag.
 
 ### Per project markdown frontmatter
 ```
@@ -516,6 +504,8 @@ On Vercel:
 On Fly.io:
 - `RAG_RETRIEVER_TOKEN` (must match Vercel)
 - whatever the existing personal-rag system needs (Anthropic key for embeddings, etc.)
+
+**Never commit a secret to this repo.** `docs/handoffs/sprint-5-deploy.md` currently holds a live `RAG_RETRIEVER_TOKEN` in plaintext and is deliberately untracked. Move that value to a password manager and scrub the file before anyone runs `git add docs/`. Secrets belong in the Vercel and Fly dashboards, not in a handoff.
 
 ---
 
