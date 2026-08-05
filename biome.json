@@ -2,14 +2,7 @@
   "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
-    "ignore": [
-      "dist",
-      ".astro",
-      "node_modules",
-      "public",
-      "pnpm-lock.yaml",
-      "rag-service"
-    ]
+    "ignore": ["dist", ".astro", "node_modules", "public", "pnpm-lock.yaml", "rag-service"]
   },
   "formatter": {
     "enabled": true,
