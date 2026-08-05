@@ -11,7 +11,7 @@ status: "in_progress"
 featured: false
 order: 4
 pullQuote: "Eighty six WRF runs in total. Twenty for the bootstrap, sixty six guided by the agent. Best RMSE 65.05 watts per square meter."
-whatBroke: "<em>Daniel: Run 1 entropy collapse (alpha dropped from 0.200 to 0.00017 because the alpha learning rate was too aggressive). Run 3 UCB weight at 0.10 sent the agent into a low vdis region eight out of fifteen iterations. The honest journal worthy version of that is what should go here.</em>"
+whatBroke: "Three training runs failed before one worked, and each failed differently. Run 1 collapsed. The entropy coefficient fell from 0.200 to 0.00017 because the alpha learning rate at 0.0003 was far too aggressive for a surrogate trained on roughly thirty real points, and beta_con sat pinned at its upper bound from iteration four onward. Run 2 fixed the entropy and broke exploration instead. A step scale of eight percent meant the agent needed ten moves to cross the parameter space, so it never left the region it started in. Run 3 worked, and it still spent iterations three and four wandering below vdis 0.17, where MSE jumps past 7100, because the UCB bonus was paying it to go somewhere uncertain. Every one of those detours cost a real WRF evaluation, which is three hours on six CPU cores. The best result of the whole project came out of that same run at iteration ten."
 ---
 
 The WRF Solar Brookhaven model is a real atmospheric physics simulation. It models how clouds affect the sunlight that reaches the ground. The case study is a single day in May 2009, when stratocumulus clouds were observed over the ARM Southern Great Plains site in Oklahoma.

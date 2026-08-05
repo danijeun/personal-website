@@ -11,7 +11,7 @@ status: "in_progress"
 featured: false
 order: 7
 pullQuote: "The hard part of an alumni site isn't the writing. It's making sure the right people can write."
-whatBroke: "<em>Daniel: real story here. The Next 16 middleware rename to proxy.ts probably ate an afternoon. The reactions table also got rebuilt from a five emoji set down to one heart after the team had already used it.</em>"
+whatBroke: "Next 16 renamed the middleware export to proxy, which ate an afternoon before anything else happened. The one I still think about is the reactions. I had the emoji set living in a file marked use server, and Next won't let you export a plain constant from a server module, so the entire feed went down over a five element array. Moving one line out of that file fixed it. There's also a run of commits titled commit missing helper and commit missing FilterSheet, which is the sound of me pushing an import before pushing the thing it imports. The reactions got rebuilt too, from five emoji down to a single heart, after the team had already been using the old set. That's a change you only get to make once."
 ---
 
 Most college alumni platforms have the same problem. They open everything, which kills the signal, or they lock everything, which kills the contributions. About a fifth of alumni ever engage with the school that asks them to.

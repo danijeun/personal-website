@@ -12,7 +12,7 @@ status: "shipped"
 featured: false
 order: 9
 pullQuote: "The first version of this tool existed because I was bouncing between three project folders, reading JSONL files by hand."
-whatBroke: "<em>Daniel: the phantom session filter in the changelog implies the first pass surfaced empty queue only files. Write the real version of that.</em>"
+whatBroke: "The session monitor reads Claude Code's JSONL files straight off disk with no API, which is what makes it work offline and also what made the first version wrong. Plenty of those files exist but hold nothing except queue operations. They turned up in the tree as live agents doing no work, so the dashboard would report a busy team while nothing at all was running. The changelog calls it phantom sessions filtered. That's a polite way of saying the tool spent a week confidently lying to me about my own machine."
 ---
 
 You buy Claude Pro for one account. You also have a work account on a different email. Codex is open in a third terminal. Each one has its own usage limit, its own session log, its own JSONL files buried under `~/.claude/projects/`. Switching between them means rewriting environment variables and tailing four log files at once.

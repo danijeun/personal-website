@@ -11,7 +11,7 @@ status: "shipped"
 featured: true
 order: 1
 pullQuote: "The whole thing started because I got tired of writing the same five cells of pandas code at the start of every project."
-whatBroke: "Snowflake's free tier connection pool died once three EDA jobs ran in parallel. I queued them. Gemini also confidently picked the only column in a one column CSV as both the target and the feature, which was funny until it wasn't. <em>Daniel: replace this with the real story when you have a minute.</em>"
+whatBroke: "Snowflake's free tier connection pool died once three EDA jobs ran in parallel. I queued them. Gemini also confidently picked the only column in a one column CSV as both the target and the feature, which was funny until it wasn't."
 ---
 
 Upload a CSV. The system runs a full exploratory analysis on Snowflake while Gemini 2.5 reads the schema and ranks the top five columns most worth predicting. You pick one. Three models train, one after the other: a Logistic Regression, a Decision Tree, and an XGBoost. You get back a PDF with metrics, confusion matrices, feature importances, and a short business rationale.

@@ -1,12 +1,19 @@
 ---
-import Base from "../layouts/Base.astro";
-import Masthead from "../components/ui/Masthead.astro";
-import Kicker from "../components/ui/Kicker.astro";
-import Headline from "../components/ui/Headline.astro";
-import Dek from "../components/ui/Dek.astro";
-import Byline from "../components/ui/Byline.astro";
-import SectionRule from "../components/ui/SectionRule.astro";
+import { getCollection } from "astro:content";
 import ArticleCard from "../components/ui/ArticleCard.astro";
+import Byline from "../components/ui/Byline.astro";
+import Dek from "../components/ui/Dek.astro";
+import Headline from "../components/ui/Headline.astro";
+import Kicker from "../components/ui/Kicker.astro";
+import Masthead from "../components/ui/Masthead.astro";
+import SectionRule from "../components/ui/SectionRule.astro";
+import Base from "../layouts/Base.astro";
+
+// The rail is driven by the `featured` flag in each project's frontmatter,
+// ordered by `order`. Promoting a story to the front page is a one line edit.
+const featured = (await getCollection("projects"))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => (a.data.order ?? 100) - (b.data.order ?? 100));
 ---
 
 <Base>
@@ -29,28 +36,18 @@ import ArticleCard from "../components/ui/ArticleCard.astro";
   <section class="mx-auto max-w-3xl px-6 py-10">
     <Kicker>Featured</Kicker>
     <div class="mt-2">
-      <ArticleCard
-        href="/projects/foresee"
-        kicker="Machine learning"
-        title="Foresee turns a CSV into an ML report in sixty seconds."
-        dek="React, Flask, Snowflake, Gemini 2.5. AI ranks the targets, three models train in parallel, the user gets a PDF."
-        year={2025}
-        size="lead"
-      />
-      <ArticleCard
-        href="/projects/fanar-mcp"
-        kicker="LLM infrastructure"
-        title="Function calling for an LLM that doesn't natively do it."
-        dek="A prompt engineering layer that bridges Fanar to the Model Context Protocol, plus an npm published server."
-        year={2025}
-      />
-      <ArticleCard
-        href="/projects/lets-play-brisca"
-        kicker="Hackathon"
-        title="Let's Play Brisca."
-        dek="48 hours, a Spanish deck I had to draw myself, and an AI that conserves trump cards like my friends do."
-        year={2025}
-      />
+      {
+        featured.map((p, i) => (
+          <ArticleCard
+            href={`/projects/${p.id}`}
+            kicker={p.data.kicker}
+            title={p.data.title}
+            dek={p.data.dek}
+            year={p.data.year}
+            size={i === 0 ? "lead" : undefined}
+          />
+        ))
+      }
     </div>
     <p class="mt-6 font-[var(--font-sans)] text-[var(--text-meta)] uppercase tracking-[0.12em]">
       <a href="/projects">More from the desk &rarr;</a>

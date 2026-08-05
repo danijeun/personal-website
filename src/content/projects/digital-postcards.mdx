@@ -12,7 +12,7 @@ status: "shipped"
 featured: false
 order: 10
 pullQuote: "Instagram is a feed. A postcard is a single thing you hand to one person. The app is built around that difference."
-whatBroke: "<em>Daniel: the mobile garage door fix is a real story. Also worth telling: an entire music feature got cut.</em>"
+whatBroke: "The intro was a garage door animation that swept up to reveal the first postcard. It broke on mobile. I fixed it, fixed it again, fixed the responsive layout around it, and then deleted the whole thing and kept a plain fade from black. Music went the same way. Every postcard had a track and an artist credit, and the commit that settled it is called remove all music related code. The fix that stuck was waiting for every image to finish loading before starting any animation, because on a phone the animation ran against images that weren't there yet and you'd watch an empty frame open onto nothing."
 ---
 
 A photo collection that wants to feel like a stack of paper postcards. One image. One short line under it. No comments, no likes, no infinite scroll. The whole thing is hardcoded into the source.
