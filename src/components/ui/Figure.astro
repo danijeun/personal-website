@@ -11,15 +11,7 @@ interface Props {
   height?: number;
   class?: string;
 }
-const {
-  src,
-  alt,
-  caption,
-  credit,
-  width,
-  height,
-  class: className = "",
-} = Astro.props;
+const { src, alt, caption, credit, width, height, class: className = "" } = Astro.props;
 const isString = typeof src === "string";
 ---
 

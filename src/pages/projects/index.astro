@@ -1,13 +1,13 @@
 ---
 import { getCollection } from "astro:content";
-import Base from "../../layouts/Base.astro";
-import Masthead from "../../components/ui/Masthead.astro";
-import Kicker from "../../components/ui/Kicker.astro";
-import Headline from "../../components/ui/Headline.astro";
-import Dek from "../../components/ui/Dek.astro";
-import SectionRule from "../../components/ui/SectionRule.astro";
 import ArticleCard from "../../components/ui/ArticleCard.astro";
+import Dek from "../../components/ui/Dek.astro";
+import Headline from "../../components/ui/Headline.astro";
+import Kicker from "../../components/ui/Kicker.astro";
+import Masthead from "../../components/ui/Masthead.astro";
+import SectionRule from "../../components/ui/SectionRule.astro";
 import Tag from "../../components/ui/Tag.astro";
+import Base from "../../layouts/Base.astro";
 
 const projects = await getCollection("projects");
 projects.sort((a, b) => (a.data.order ?? 100) - (b.data.order ?? 100));

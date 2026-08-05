@@ -5,7 +5,7 @@ interface Props {
   class?: string;
 }
 const { tone = "meta", as: Tag = "p", class: className = "" } = Astro.props;
-const colorMap = {
+const colorMap: Record<NonNullable<Props["tone"]>, string> = {
   red: "text-[var(--color-red)]",
   ink: "text-[var(--color-ink)]",
   meta: "text-[var(--color-meta)]",

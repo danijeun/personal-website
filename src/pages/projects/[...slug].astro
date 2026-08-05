@@ -1,9 +1,9 @@
 ---
 import { getCollection, render } from "astro:content";
-import Article from "../../layouts/Article.astro";
-import PullQuote from "../../components/ui/PullQuote.astro";
 import Figure from "../../components/ui/Figure.astro";
+import PullQuote from "../../components/ui/PullQuote.astro";
 import Sidebar from "../../components/ui/Sidebar.astro";
+import Article from "../../layouts/Article.astro";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");

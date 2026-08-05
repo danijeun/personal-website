@@ -1,14 +1,26 @@
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 
 interface Turn {
+  id: string;
   role: "user" | "assistant";
   content: string;
 }
 
+let turnSeq = 0;
+const nextTurnId = () => `t${++turnSeq}`;
+
 interface Source {
   source: string;
   score: number;
+}
+
+/** Payload shape of an SSE `data:` line from /api/ask. Every field is optional
+ *  because the event type determines which ones are actually present. */
+interface SseData {
+  sources?: Source[];
+  remaining?: number;
+  text?: string;
 }
 
 const MAX_INPUT = 500;
@@ -25,13 +37,15 @@ export default function AskWidget({ starters }: { starters: string[] }) {
   const abortRef = useRef<AbortController | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
+  // history and streaming are the scroll triggers, not values the effect reads.
+  // Dropping them stops the log following new messages, which is the whole point.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: deps are intentional triggers
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [history, streaming]);
 
   const reduced =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   async function send(question: string) {
     const q = question.trim();
@@ -44,7 +58,7 @@ export default function AskWidget({ starters }: { starters: string[] }) {
     setSources([]);
     setBusy(true);
     setInput("");
-    const nextHistory: Turn[] = [...history, { role: "user", content: q }];
+    const nextHistory: Turn[] = [...history, { id: nextTurnId(), role: "user", content: q }];
     setHistory(nextHistory);
     setStreaming("");
 
@@ -60,7 +74,9 @@ export default function AskWidget({ starters }: { starters: string[] }) {
       });
 
       if (res.status === 429) {
-        setError("Daily question limit hit on this network. Try again tomorrow, or email Daniel directly.");
+        setError(
+          "Daily question limit hit on this network. Try again tomorrow, or email Daniel directly.",
+        );
         setHistory(history);
         setBusy(false);
         return;
@@ -81,17 +97,18 @@ export default function AskWidget({ starters }: { starters: string[] }) {
         const { value, done } = await reader.read();
         if (done) break;
         buf += decoder.decode(value, { stream: true });
-        let idx: number;
-        while ((idx = buf.indexOf("\n\n")) !== -1) {
+        let idx = buf.indexOf("\n\n");
+        while (idx !== -1) {
           const block = buf.slice(0, idx);
           buf = buf.slice(idx + 2);
+          idx = buf.indexOf("\n\n");
           const lines = block.split("\n");
           const event = lines.find((l) => l.startsWith("event: "))?.slice(7) || "message";
           const dataLine = lines.find((l) => l.startsWith("data: "));
           if (!dataLine) continue;
-          let data: any;
+          let data: SseData;
           try {
-            data = JSON.parse(dataLine.slice(6));
+            data = JSON.parse(dataLine.slice(6)) as SseData;
           } catch {
             continue;
           }
@@ -99,8 +116,10 @@ export default function AskWidget({ starters }: { starters: string[] }) {
             if (Array.isArray(data.sources)) setSources(data.sources);
             if (typeof data.remaining === "number") setRemaining(data.remaining);
           } else if (event === "delta") {
-            acc += data.text;
-            setStreaming(acc);
+            if (typeof data.text === "string") {
+              acc += data.text;
+              setStreaming(acc);
+            }
           } else if (event === "done") {
             // handled below
           } else if (event === "error") {
@@ -109,7 +128,7 @@ export default function AskWidget({ starters }: { starters: string[] }) {
         }
       }
 
-      setHistory((h) => [...h, { role: "assistant", content: acc }]);
+      setHistory((h) => [...h, { id: nextTurnId(), role: "assistant", content: acc }]);
       setStreaming("");
     } catch (err) {
       if ((err as Error).name !== "AbortError") {
@@ -155,9 +174,9 @@ export default function AskWidget({ starters }: { starters: string[] }) {
 
       <div className="space-y-8" aria-live="polite">
         <AnimatePresence initial={false}>
-          {history.map((t, i) => (
+          {history.map((t) => (
             <motion.div
-              key={i}
+              key={t.id}
               initial={reduced ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.2 }}

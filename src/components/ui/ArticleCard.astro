@@ -10,15 +10,7 @@ interface Props {
   size?: "lead" | "standard" | "compact";
   class?: string;
 }
-const {
-  href,
-  kicker,
-  title,
-  dek,
-  year,
-  size = "standard",
-  class: className = "",
-} = Astro.props;
+const { href, kicker, title, dek, year, size = "standard", class: className = "" } = Astro.props;
 const titleSize = {
   lead: "text-3xl md:text-5xl",
   standard: "text-2xl md:text-3xl",

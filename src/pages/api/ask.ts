@@ -7,7 +7,8 @@
 //   in-memory limiter for local dev.
 // - Hard caps: 6 turn conversation, 300 output tokens, 500 char user input.
 import type { APIRoute } from "astro";
-import { isContextTooWeak, formatContext, retrieve, RagError } from "../../lib/rag/client";
+import type { RagChunk } from "../../lib/rag/client";
+import { RagError, formatContext, isContextTooWeak, retrieve } from "../../lib/rag/client";
 import { PERSONA } from "../../lib/rag/persona";
 
 export const prerender = false;
@@ -113,7 +114,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   const history = parseHistory(body.history);
 
-  let chunks;
+  let chunks: RagChunk[];
   try {
     chunks = await retrieve(question, { topK: 6 });
   } catch (err) {
@@ -144,9 +145,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // Compose the first user message: context + the user's first turn from history,
   // or the current question if there is no prior turn.
   const firstUserText =
-    history.length > 0 && history[0].role === "user"
-      ? history[0].content
-      : question;
+    history.length > 0 && history[0].role === "user" ? history[0].content : question;
   messages.push({
     role: "user",
     content: [
@@ -213,14 +212,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
           if (done) break;
           buf += decoder.decode(value, { stream: true });
 
-          let idx: number;
-          while ((idx = buf.indexOf("\n\n")) !== -1) {
+          let idx = buf.indexOf("\n\n");
+          while (idx !== -1) {
             const block = buf.slice(0, idx);
             buf = buf.slice(idx + 2);
+            idx = buf.indexOf("\n\n");
 
-            const dataLine = block
-              .split("\n")
-              .find((l) => l.startsWith("data: "));
+            const dataLine = block.split("\n").find((l) => l.startsWith("data: "));
             if (!dataLine) continue;
             const json = dataLine.slice(6).trim();
             if (!json || json === "[DONE]") continue;
