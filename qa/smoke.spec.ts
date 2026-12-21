@@ -165,3 +165,10 @@ for (const width of [375, 768, 1440]) {
     }
   });
 }
+
+test("the resume downloads from the about page", async ({ page }) => {
+  await page.goto("/about");
+  const download = page.waitForEvent("download");
+  await page.getByRole("link", { name: /download resume/i }).click();
+  expect((await download).suggestedFilename()).toBe("Daniel_Jeun_Resume.pdf");
+});

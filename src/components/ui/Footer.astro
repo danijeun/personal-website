@@ -15,6 +15,7 @@ const columns = [
       { href: "/about", label: "About" },
       { href: "/ask", label: "Ask about me" },
       { href: "/contact", label: "Contact" },
+      { href: "/Daniel_Jeun_Resume.pdf", label: "Resume (PDF)", download: true },
     ],
   },
   {
@@ -38,7 +39,9 @@ const columns = [
           <ul>
             {c.links.map((l) => (
               <li>
-                <a href={l.href}>{l.label}</a>
+                <a href={l.href} download={"download" in l}>
+                  {l.label}
+                </a>
               </li>
             ))}
           </ul>
