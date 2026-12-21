@@ -1,17 +1,17 @@
 ---
-title: "A CLI for the people who hit Claude usage limits at 2am."
+title: "A CLI for the people who hit Claude usage limits at 2am"
+area: "Language models"
 kicker: "Developer tools"
 dek: "Switch between multiple Claude and Codex accounts, watch sessions live, see where the monthly budget is going."
-year: 2026
+date: 2026-03-01
 role: "Solo"
 stack: ["TypeScript", "Node", "Commander", "Express", "SQLite"]
 links:
   github: "https://github.com/danijeun/rana-cli"
   npm: "https://www.npmjs.com/package/rana-cli"
 status: "shipped"
-featured: false
-order: 7
-pullQuote: "The first version of this tool existed because I was bouncing between three project folders, reading JSONL files by hand."
+featured: true
+order: 9
 whatBroke: "The session monitor reads Claude Code's JSONL files straight off disk with no API, which is what makes it work offline and also what made the first version wrong. Plenty of those files exist but hold nothing except queue operations. They turned up in the tree as live agents doing no work, so the dashboard would report a busy team while nothing at all was running. The changelog calls it phantom sessions filtered. That's a polite way of saying the tool spent a week confidently lying to me about my own machine."
 ---
 

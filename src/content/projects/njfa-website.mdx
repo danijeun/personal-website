@@ -1,18 +1,20 @@
 ---
-title: "The prices were a screenshot."
+title: "The prices were a screenshot"
+area: "Products"
 kicker: "Client work"
-dek: "A fencing club rebuilt off Wix, where the pricing and the schedule existed only as images nobody could read."
-year: 2026
+dek: "A fencing club site rebuilt from scratch, because its prices and schedule existed only as images."
+date: 2026-11-01
 role: "Solo, for the New Jersey Fencing Alliance"
-stack: ["Astro 5", "Tailwind v4", "TypeScript", "Gemini Flash", "Netlify"]
-status: "in_progress"
+stack: ["Astro 5", "Tailwind v4", "TypeScript", "Gemini Flash", "Wix Headless"]
+links:
+  live: "https://www.njfencingalliance.com"
+status: "shipped"
 featured: true
-order: 4
-pullQuote: "The pricing was a picture of a table. Google can't read a picture of a table, and neither can a screen reader."
+order: 5
 whatBroke: "The chat widget on phones. Three commits in and I still had it wrong. The first version sized a full screen sheet in dvh units, which works everywhere except iOS Safari, where dvh doesn't react to the on screen keyboard at all. The second chased the viewport offset with a scroll listener that fired every animation frame and did a layout read inside it, so the sheet lagged and jumped to the wrong place mid animation. The third was actually correct: VirtualKeyboard API on Android, visualViewport resize only on iOS, coalesced through requestAnimationFrame, one read and one write per frame. It worked. I deleted it anyway. On phones the bubble now just navigates to a dedicated chat page, which is a plain flex column at 100dvh and handles the keyboard without any of the gymnastics. Two days of viewport engineering, replaced by a link."
 ---
 
-A fencing club in Maplewood had a Wix site. It worked, in the sense that it existed. The problem was underneath.
+A fencing club in Maplewood had a site built in the Wix editor. It worked, in the sense that it existed. The problem was underneath.
 
 I crawled all twenty one content pages before writing a line of code. The pricing page stopped me. The rates were real and current, effective January 1. They were also a screenshot. Someone had built a rate sheet, exported it as an image, and uploaded the image. The schedule page did the same thing, so the coach by day grid was a picture of a table.
 
@@ -20,7 +22,7 @@ Which means the two things every visitor actually comes for, what it costs and w
 
 ## What the rebuild did
 
-Astro 5 and Tailwind v4, twenty three pages, near zero JavaScript. That part is unremarkable, and that's the point. It's a static club site. It should be boring.
+Astro 5 and Tailwind v4, about twenty pages, very little JavaScript. That part is unremarkable, and that's the point. It's a club site. It should be boring.
 
 The work that mattered was recovery. I pulled sixty five images off the old site at full resolution and transcribed the pricing and schedule out of the screenshots into real HTML tables. Beginner classes are 240 dollars a month, 220 for a second sibling. Intermediate is 360. The schedule now says in text, in the document, where a crawler can reach it, that Alex Hernandez Paul coaches épée and that sabre runs under Doddo, Bivins and Perrier. The original screenshots stayed on as downloadable fallbacks, because the club still hands those out at the door.
 
@@ -30,8 +32,12 @@ I also found around a hundred and seventy auto generated tournament pages carryi
 
 The site has an assistant. My first instinct was a vector store, because that's the reflex now. Then I counted. The entire NJFA knowledge base, every coach, all six program rungs, the 2026 pricing, the schedule, three policies, equipment lists, forms and contact details, comes to a few thousand tokens. It fits in a system prompt with room to spare.
 
-So there's no database, no embeddings, no retrieval. One Gemini Flash call per question with the facts inline, behind a serverless route that holds the key so the browser never sees it. If the club grows to hundreds of pages I'd revisit that. Today a vector store would be one more thing to maintain in exchange for nothing.
+So there's no vector store and no retrieval step. One Gemini Flash call per question with the facts inline, behind a serverless route that holds the key so the browser never sees it. If the club grows to hundreds of pages I'd revisit that. Today a vector store would be one more thing to maintain in exchange for nothing.
 
-<Sidebar title="Not live yet">
-NJFA hasn't cut over. njfencingalliance.com still serves the Wix site as I write this, so all of the above is built and waiting on a decision that isn't mine to make. The repo is private, which is why there's no link. Musketeers pricing is the one number I couldn't recover, because the 2026 rate sheet dropped it.
-</Sidebar>
+## Going live
+
+The club has switched over. njfencingalliance.com now serves the new site.
+
+It still runs on Wix, just not the editor. The pages are mine, in Astro, and Wix hosts them and holds the content. Prices, coaches and the schedule live in its content manager, so changing one doesn't take a code change. The chatbot reads the same records, so an edit there changes its answers too.
+
+The repo is private, which is why there's no code link.

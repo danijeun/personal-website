@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
+import Footer from "../components/ui/Footer.astro";
+import Header from "../components/ui/Header.astro";
 
 interface Props {
   title?: string;
@@ -11,26 +13,28 @@ interface Props {
 
 const {
   title = "Daniel Jeun",
-  description = "Daniel Jeun Valenzuela. AI engineer, NJIT Data Science '26. Newark, NJ.",
+  description = "Daniel Jeun, Master's student in Artificial Intelligence at NJIT. Projects on retrieval, language models and machine learning, and what broke in each.",
   ogType = "website",
   publishedTime,
 } = Astro.props;
 
-const fullTitle = title === "Daniel Jeun" ? title : `${title} — Daniel Jeun`;
+const fullTitle = title === "Daniel Jeun" ? title : `${title} | Daniel Jeun`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImage = new URL("/og-default.png", Astro.site).toString();
 
+const njit = {
+  "@type": "CollegeOrUniversity",
+  name: "New Jersey Institute of Technology",
+};
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Daniel Jeun Valenzuela",
   url: Astro.site?.toString() ?? "https://danijeun.com",
-  jobTitle: "AI engineer",
+  jobTitle: "Master's student in Artificial Intelligence",
   email: "mailto:danijeun@gmail.com",
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "New Jersey Institute of Technology",
-  },
+  affiliation: njit,
+  alumniOf: njit,
   sameAs: [
     "https://github.com/danijeun",
     "https://www.linkedin.com/in/danijeun",
@@ -47,12 +51,14 @@ const personJsonLd = {
     <meta name="description" content={description} />
     <meta name="author" content="Daniel Jeun Valenzuela" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#f7f3ec" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Libre+Franklin:ital,wght@0,300..900;1,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="preload"
+      href="/fonts/figtree-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <ClientRouter />
     <link rel="canonical" href={canonical} />
@@ -73,16 +79,25 @@ const personJsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
     <title>{fullTitle}</title>
   </head>
-  <body class="bg-[var(--color-cream)] text-[var(--color-ink)]">
-    <a
-      href="#main"
-      class="absolute left-2 top-2 -translate-y-20 focus-visible:translate-y-0 bg-[var(--color-ink)] text-[var(--color-cream)] px-3 py-2 text-sm font-[var(--font-sans)] z-50 transition-transform"
-      style="border-bottom: 0;"
-    >
-      Skip to main content
-    </a>
+  <body>
+    <a href="#main" class="skip btn btn-solid">Skip to main content</a>
+    <Header />
     <main id="main">
       <slot />
     </main>
+    <Footer />
   </body>
 </html>
+
+<style>
+  .skip {
+    position: absolute;
+    top: 0.625rem;
+    left: 0.625rem;
+    z-index: 30;
+    transform: translateY(-5rem);
+  }
+  .skip:focus-visible {
+    transform: none;
+  }
+</style>

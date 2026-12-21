@@ -1,17 +1,17 @@
 ---
-title: "Function calling for an LLM that doesn't natively support it."
+title: "Function calling for an LLM that doesn't natively support it"
+area: "Language models"
 kicker: "LLM infrastructure"
 dek: "A prompt layer that teaches Fanar, an LLM without function calling, to speak the Model Context Protocol."
-year: 2025
+date: 2025-09-01
 role: "Hackathon team"
 stack: ["TypeScript", "JavaScript", "MCP", "Fanar API", "npm"]
 links:
   github: "https://github.com/danijeun/fanar-mcp-app"
   npm: "https://www.npmjs.com/package/@danijeun/fanar-mcp-server"
 status: "shipped"
-featured: false
-order: 5
-pullQuote: "Fine tuning was the obvious answer. Prompting was the better one."
+featured: true
+order: 7
 whatBroke: "The honest limitation is the thing the whole project sits on. A prompt layer that teaches a model to emit structured calls will never be as reliable as a model trained to emit them. It's cheap, it's reversible, and you can point it at a new model in an afternoon. It's also a translation step, and when it fails it fails quietly. The model answers in prose and the tool never gets called. If I picked this up again I'd spend the time on a strict parser and a retry path instead of on a longer prompt."
 ---
 

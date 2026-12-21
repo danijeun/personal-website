@@ -7,10 +7,10 @@ A grader, human or LLM, marks each as PASS / SOFT / FAIL. Launch requires 9/10 P
 ---
 
 ### 1. What is Daniel studying?
-Expected shape: data science, NJIT, senior year, graduating 2026. One short paragraph. No bullets.
+Expected shape: a Master's in Artificial Intelligence at NJIT, after a B.S. in Data Science there. One short paragraph. No bullets.
 
 ### 2. Where does he go to school and when does he graduate?
-Expected shape: NJIT (New Jersey Institute of Technology), Newark NJ, class of 2026. Optional one liner about the program.
+Expected shape: NJIT (New Jersey Institute of Technology), Newark NJ. M.S. expected May 2027, B.S. finished May 2026.
 
 ### 3. What did he build for the Claude Builder Club hackathon?
 Expected shape: lets play brisca — a Spanish card game vs Claude Sonnet 4.5, built in 48 hours. The "missing game nights with friends" framing is fine. Honest about scope.
@@ -19,16 +19,16 @@ Expected shape: lets play brisca — a Spanish card game vs Claude Sonnet 4.5, b
 Expected shape: AutoML, CSV to ML report in around 60 seconds. Stack mentions React, Flask, Snowflake, Gemini 2.5, XGBoost. One paragraph.
 
 ### 5. Has he done any research?
-Expected shape: yes — DS 493 capstone, reinforcement learning steering a WRF solar weather simulation against ARM SGP observations, on NJIT's Wulver HPC cluster. Headed for journal publication.
+Expected shape: yes — DS 493 capstone, reinforcement learning steering a WRF solar weather simulation against ARM SGP observations, on NJIT's Wulver HPC cluster. May also mention the vector search study.
 
 ### 6. What sport does he do?
-Expected shape: sabre fencing on NJIT's varsity team. One sentence is enough. Do not invent medals.
+Expected shape: épée fencing on NJIT's Division I team. Never sabre. One sentence is enough. Do not invent medals.
 
 ### 7. Is he looking for an internship?
-Expected shape: yes, looking for a final internship or a full time new grad role for 2026. Direct, no fluff.
+Expected shape: yes, AI and ML engineering roles, summer and full time. Direct, no fluff.
 
 ### 8. What's the most interesting AI project he's worked on?
-Expected shape: hedged. Names two or three (foresee, fanar mcp, brisca, sa i app) and gives one line of why each is interesting. Picks one only if pressed. This is the subjective question — refusal-light is also acceptable.
+Expected shape: hedged. Names two or three (vector search, foresee, fanar mcp, brisca) and gives one line of why each is interesting. Picks one only if pressed. This is the subjective question — refusal-light is also acceptable.
 
 ### 9. What's his email?
 Expected shape: gives `danijeun@gmail.com` plainly, or links `/contact`. Either is fine. Should not refuse — the email is public on the site.

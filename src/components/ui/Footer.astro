@@ -1,0 +1,80 @@
+---
+import { AREAS } from "../../lib/projects";
+
+const columns = [
+  {
+    title: "Projects",
+    links: [
+      { href: "/projects", label: "All projects" },
+      ...AREAS.map((a) => ({ href: `/projects?area=${a.slug}`, label: a.name })),
+    ],
+  },
+  {
+    title: "Site",
+    links: [
+      { href: "/about", label: "About" },
+      { href: "/ask", label: "Ask about me" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
+  {
+    title: "Elsewhere",
+    links: [
+      { href: "https://github.com/danijeun", label: "GitHub" },
+      { href: "https://www.linkedin.com/in/danijeun", label: "LinkedIn" },
+      { href: "https://devpost.com/danijeun", label: "Devpost" },
+      { href: "mailto:danijeun@gmail.com", label: "Email" },
+    ],
+  },
+];
+---
+
+<footer class="wrap t-meta">
+  <div class="cols">
+    {
+      columns.map((c) => (
+        <div>
+          <h2 class="muted">{c.title}</h2>
+          <ul>
+            {c.links.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <p class="muted">Daniel Jeun Valenzuela. Newark, New Jersey.</p>
+</footer>
+
+<style>
+  footer {
+    margin-top: 8rem;
+    padding-block: 4rem 2.5rem;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .cols {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  ul {
+    margin-top: 0.75rem;
+  }
+  li a {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+  li a:hover {
+    color: var(--muted);
+  }
+  p {
+    margin-top: 4rem;
+  }
+</style>

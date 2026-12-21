@@ -1,41 +1,28 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import Figure from "../../components/ui/Figure.astro";
 import PullQuote from "../../components/ui/PullQuote.astro";
 import Sidebar from "../../components/ui/Sidebar.astro";
 import Article from "../../layouts/Article.astro";
+import { getProjects } from "../../lib/projects";
 
 export async function getStaticPaths() {
-  const projects = await getCollection("projects");
-  return projects.map((entry) => ({
-    params: { slug: entry.id.replace(/\.(md|mdx)$/, "") },
-    props: { entry },
-  }));
+  const projects = await getProjects();
+  return projects.map((project) => {
+    const others = projects.filter((p) => p.id !== project.id);
+    // Same area first, then editorial order.
+    const related = [
+      ...others.filter((p) => p.data.area === project.data.area),
+      ...others.filter((p) => p.data.area !== project.data.area),
+    ].slice(0, 3);
+    return { params: { slug: project.id }, props: { project, related } };
+  });
 }
 
-const { entry } = Astro.props;
-const { Content } = await render(entry);
-const data = entry.data;
+const { project, related } = Astro.props;
+const { Content, headings } = await render(project);
 ---
 
-<Article
-  title={data.title}
-  kicker={data.kicker}
-  dek={data.dek}
-  year={data.year}
-  role={data.role}
-  stack={data.stack}
-  links={data.links}
-  heroCaption={data.heroCaption}
-  heroCredit={data.heroCredit}
-  whatBroke={data.whatBroke}
->
-  {
-    data.pullQuote && (
-      <Fragment slot="default">
-        <Content components={{ PullQuote, Figure, Sidebar }} />
-      </Fragment>
-    )
-  }
-  {!data.pullQuote && <Content components={{ PullQuote, Figure, Sidebar }} />}
+<Article project={project} headings={headings} related={related}>
+  <Content components={{ PullQuote, Figure, Sidebar }} />
 </Article>

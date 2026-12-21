@@ -1,0 +1,22 @@
+---
+import { coverSvg } from "../../lib/covers";
+
+interface Props {
+  id: string;
+  class?: string;
+}
+const { id, class: className = "" } = Astro.props;
+---
+
+<div class={`cover ${className}`} set:html={coverSvg(id)} />
+
+<style>
+  .cover {
+    overflow: hidden;
+  }
+  .cover :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

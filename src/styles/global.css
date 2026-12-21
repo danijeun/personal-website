@@ -1,71 +1,287 @@
 @import "tailwindcss";
 
-@theme {
-  /* Color, monochrome plus one editorial red */
-  --color-cream: #f7f3ec;
-  --color-ink: #111111;
-  --color-meta: #6b6b6b;
-  --color-rule: #d8d2c4;
-  --color-tint: #efe9dc;
-  --color-red: #b1240a;
-
-  /* Typography. Self host these in /public/fonts/. */
-  --font-serif: "Newsreader", "Times New Roman", Georgia, serif;
-  --font-sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  /* Editorial scale */
-  --text-kicker: 0.6875rem; /* 11px */
-  --text-meta: 0.8125rem; /* 13px */
-  --text-body: 1.125rem; /* 18px */
-  --text-dek: 1.375rem; /* 22px */
-  --text-h3: 1.75rem; /* 28px */
-  --text-h2: 2.5rem; /* 40px */
-  --text-h1: 4rem; /* 64px */
-  --text-display: 6rem; /* 96px */
-
-  /* Layout */
-  --measure: 68ch;
-  --container-article: 38rem;
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree-latin-wght-italic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
 }
 
-/* Base */
-html {
-  background: var(--color-cream);
-  color: var(--color-ink);
-  font-family: var(--font-serif);
-  font-size: var(--text-body);
-  line-height: 1.55;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  font-feature-settings: "kern", "liga", "onum";
+/* Black, white and two greys. Colour only comes from covers and figures. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --text: #000000;
+  --muted: rgb(0 0 0 / 0.6);
+  --line: rgb(0 0 0 / 0.1);
+  --surface: #f3f3f3;
+  --surface-hover: #e8e8e8;
+  --header-h: 4rem;
+  --gutter: 1.25rem;
+  --column: 41.75rem;
+  --font: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --text: #ffffff;
+    --muted: rgb(255 255 255 / 0.65);
+    --line: rgb(255 255 255 / 0.16);
+    --surface: #1f1f1f;
+    --surface-hover: #2e2e2e;
+  }
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: 2rem;
+  }
 }
 
-body {
-  min-height: 100vh;
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  }
+  body {
+    min-height: 100vh;
+    overflow-wrap: break-word;
+  }
+  ::selection {
+    background: var(--text);
+    color: var(--bg);
+  }
+  a,
+  button {
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
-::selection {
-  background: var(--color-ink);
-  color: var(--color-cream);
+/* Type */
+.t-hero,
+.t-section,
+.t-title {
+  font-weight: 500;
+  text-wrap: balance;
+}
+.t-hero {
+  font-size: clamp(2.375rem, 5.2vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.t-section {
+  font-size: clamp(1.625rem, 2.6vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.t-title {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+}
+.t-meta {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.muted {
+  color: var(--muted);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 1px solid currentColor;
-  transition: color 120ms ease, border-color 120ms ease;
+/* Layout */
+.wrap {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.column {
+  width: 100%;
+  max-width: var(--column);
+  margin-inline: auto;
+}
+.page-head {
+  padding-block: 5.5rem 4rem;
+  text-align: center;
+}
+.page-head .t-hero {
+  max-width: 56rem;
+  margin: 1.75rem auto 0;
+}
+.page-head .lead {
+  max-width: 37rem;
+  margin: 1.5rem auto 0;
+  text-wrap: pretty;
+}
+.card-grid {
+  display: grid;
+  gap: 2.5rem 1.5rem;
+}
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-a:hover {
-  color: var(--color-red);
-  border-bottom-color: var(--color-red);
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 2.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+.btn-solid {
+  background: var(--text);
+  color: var(--bg);
+}
+.btn-solid:hover {
+  opacity: 0.8;
+}
+.btn-soft {
+  background: var(--surface);
+}
+.btn-soft:hover {
+  background: var(--surface-hover);
+}
+.btn-plain:hover {
+  opacity: 0.6;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
-a:focus-visible {
-  outline: 2px solid var(--color-red);
-  outline-offset: 3px;
-  border-radius: 1px;
+/* Long form text */
+.prose > * + * {
+  margin-top: 1.5rem;
+}
+.prose p,
+.prose li {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.prose h2 {
+  margin-top: 3.5rem;
+  font-size: clamp(1.625rem, 2.6vw, 2rem);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.prose p a,
+.prose dd a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.prose p a:hover,
+.prose dd a:hover {
+  color: var(--muted);
+}
+.prose code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.3rem;
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+.prose aside code {
+  background: var(--surface-hover);
+}
+
+/* Chat (React island, so it can't use scoped styles) */
+.ask-log {
+  display: grid;
+  gap: 1.5rem;
+}
+.ask-log:not(:empty) {
+  margin-bottom: 2rem;
+}
+.ask-question {
+  justify-self: end;
+  max-width: 85%;
+  padding: 0.75rem 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--surface);
+}
+.ask-answer {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.ask-error {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+.ask-composer {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+}
+.ask-composer:focus-within {
+  border-color: var(--muted);
+}
+.ask-composer textarea {
+  display: block;
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  resize: none;
+  outline: none;
+  background: transparent;
+  font-size: 1rem;
+}
+.ask-composer textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.ask-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+.ask-starters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.ask-starters .btn {
+  white-space: normal;
+  line-height: 1.3;
+  padding-block: 0.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -73,7 +289,6 @@ a:focus-visible {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

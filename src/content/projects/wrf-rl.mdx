@@ -1,8 +1,9 @@
 ---
-title: "Tuning a weather simulation with reinforcement learning."
+title: "Tuning a weather simulation with reinforcement learning"
+area: "Machine learning"
 kicker: "Research"
 dek: "A neural surrogate fills in for a fourteen hour WRF run. SAC searches on it, then commits to one real sim per loop."
-year: 2026
+date: 2026-05-01
 role: "Capstone team of four, NJIT DS 493"
 stack: ["Python", "PyTorch", "WRF Solar", "SAC", "Latin Hypercube Sampling"]
 links:
@@ -10,9 +11,10 @@ links:
 status: "in_progress"
 featured: true
 order: 2
-pullQuote: "Eighty six WRF runs in total. Twenty for the bootstrap, sixty six guided by the agent. Best RMSE 65.05 watts per square meter."
 whatBroke: "Three training runs failed before one worked, and each failed differently. Run 1 collapsed. The entropy coefficient fell from 0.200 to 0.00017 because the alpha learning rate at 0.0003 was far too aggressive for a surrogate trained on roughly thirty real points, and beta_con sat pinned at its upper bound from iteration four onward. Run 2 fixed the entropy and broke exploration instead. A step scale of eight percent meant the agent needed ten moves to cross the parameter space, so it never left the region it started in. Run 3 worked, and it still spent iterations three and four wandering below vdis 0.17, where MSE jumps past 7100, because the UCB bonus was paying it to go somewhere uncertain. Every one of those detours cost a real WRF evaluation, which is three hours on six CPU cores. The best result of the whole project came out of that same run at iteration ten."
 ---
+
+import space from "../../assets/projects/wrf-parameter-space.png";
 
 The WRF Solar Brookhaven model is a real atmospheric physics simulation. It models how clouds affect the sunlight that reaches the ground. The case study is a single day in May 2009, when stratocumulus clouds were observed over the ARM Southern Great Plains site in Oklahoma.
 
@@ -29,5 +31,7 @@ Then SAC trains on the surrogate. Five hundred inner gradient steps. Three hundr
 Eighty six WRF runs across the full campaign. Run 1 collapsed: the entropy temperature ran away because the alpha learning rate was too aggressive and the inner loop was too long. The fix was alpha learning rate at 3e-5 and 500 inner steps. Run 3 with a UCB weight at 0.10 pushed the agent into a degenerate low vdis corner for eight of fifteen iterations. Run 4 dropped the UCB weight to 0.02 and stabilized but did not improve on Run 3's best.
 
 The best run landed at `vdis = 0.2108`, `beta_con = 2.179e22`, RMSE 65.05 watts per square meter against the observed irradiance.
+
+<Figure src={space} chart alt="Scatter plot of WRF runs over the two parameters, coloured by error. The best run sits near vdis 0.21 at the bottom of the range for beta con." caption="The 79 runs plotted here cover most of the campaign. Green is a lower error, the star is the best run." />
 
 This is the DS 493 Capstone with Husain Attarwala, Paridhi Bhardwaj, and Irfan Rathore, advised by Professor Chase Wu. The work is being extended from a conference paper into a journal submission with the team at the NJIT Center for Big Data.

@@ -7,11 +7,11 @@ import { expect, test } from "@playwright/test";
  * Resend, Anthropic, Upstash or the Fly retriever to be reachable.
  */
 
-test("homepage renders the masthead and the featured rail", async ({ page }) => {
+test("homepage renders the hero and the featured projects", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#main h1")).toHaveCount(1);
 
-  // The rail is driven by the `featured` flag, so assert it is populated
+  // The cards are driven by the `featured` flag, so assert it is populated
   // rather than pinning specific slugs that are expected to change.
   const rail = page.locator('#main a[href^="/projects/"]');
   expect(await rail.count()).toBeGreaterThanOrEqual(3);
@@ -30,8 +30,8 @@ test("a project article renders its headline, what broke sidebar and fact box", 
   await page.waitForURL(`**${href}`);
 
   await expect(page.locator("#main h1")).toHaveCount(1);
-  await expect(page.getByText("What broke", { exact: false })).toBeVisible();
-  await expect(page.getByText("The facts", { exact: false })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What broke" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The facts" })).toBeVisible();
 });
 
 test("no article leaks an internal editor note to the reader", async ({ page }) => {
@@ -44,7 +44,9 @@ test("no article leaks an internal editor note to the reader", async ({ page }) 
   for (const href of [...new Set(hrefs)]) {
     await page.goto(href);
     const body = (await page.locator("article").innerText()).toLowerCase();
-    expect(body, `${href} still contains an editor note`).not.toContain("daniel:");
+    for (const note of ["daniel:", "placeholder", "whatbroke", "todo"]) {
+      expect(body, `${href} still contains an editor note`).not.toContain(note);
+    }
   }
 });
 
@@ -62,16 +64,17 @@ test("contact form posts to /api/contact and reports success", async ({ page }) 
   await page.fill('input[name="name"]', "Smoke Test");
   await page.fill('input[name="email"]', "smoke@example.com");
   await page.fill('textarea[name="message"]', "This is an automated smoke test.");
-  await page.getByRole("button", { name: /send to the desk/i }).click();
+  await page.getByRole("button", { name: /send message/i }).click();
 
   await page.waitForURL("**/contact?sent=1");
+  await expect(page.getByRole("status")).toContainText("Got it");
 });
 
 test("ask widget streams a mocked answer over SSE", async ({ page }) => {
   await page.route("**/api/ask", async (route) => {
     const sse = [
       'event: meta\ndata: {"sources":[{"source":"profile.txt","score":0.9}],"remaining":19}\n\n',
-      'event: delta\ndata: {"text":"Daniel is finishing a B.S. in Data Science at NJIT."}\n\n',
+      `event: delta\ndata: {"text":"I am doing a Master's in Artificial Intelligence at NJIT."}\n\n`,
       "event: done\ndata: {}\n\n",
     ].join("");
     await route.fulfill({
@@ -102,7 +105,7 @@ test("ask widget streams a mocked answer over SSE", async ({ page }) => {
 
   await send.click();
 
-  await expect(page.getByText(/finishing a B\.S\. in Data Science/i)).toBeVisible({
+  await expect(page.getByText(/Master's in Artificial Intelligence/i)).toBeVisible({
     timeout: 15_000,
   });
 });
@@ -120,5 +123,45 @@ test("ask page renders the composer, starters and disclaimer", async ({ page }) 
 test("404 page is served for an unknown route", async ({ page }) => {
   const res = await page.goto("/this-route-does-not-exist");
   expect(res?.status()).toBe(404);
-  await expect(page.getByText("404")).toBeVisible();
+  await expect(page.getByText("404", { exact: true })).toBeVisible();
 });
+
+test("project tabs filter the list and survive a shared link", async ({ page }) => {
+  const rows = page.locator("[data-row]:visible");
+  await page.goto("/projects");
+  const total = await rows.count();
+
+  await page.goto("/projects?area=language-models");
+  await expect(page.locator('[data-area="language-models"]')).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  const filtered = await rows.count();
+  expect(filtered).toBeGreaterThan(0);
+  expect(filtered).toBeLessThan(total);
+
+  await page.locator('[data-area=""]').click();
+  await expect(rows).toHaveCount(total);
+});
+
+test("degree is current everywhere a visitor reads it", async ({ page }) => {
+  for (const path of ["/", "/about"]) {
+    await page.goto(path);
+    await expect(page.locator("#main")).toContainText("Master's");
+    await expect(page.locator("#main")).not.toContainText(/finishing a (B\.S\.|Data Science)|UC3M/);
+  }
+});
+
+for (const width of [375, 768, 1440]) {
+  test(`no page scrolls sideways at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const paths = ["/", "/projects", "/projects/vector-search", "/projects/football-without-xg"];
+    for (const path of [...paths, "/projects/wrf-rl", "/about", "/ask", "/contact"]) {
+      await page.goto(path);
+      const extra = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(extra, `${path} overflows`).toBeLessThanOrEqual(0);
+    }
+  });
+}

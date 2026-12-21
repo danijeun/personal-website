@@ -1,18 +1,20 @@
 ---
-title: "A credit risk report written by a pipeline of seven Claude agents."
+title: "A credit risk report written by a pipeline of seven Claude agents"
+area: "Machine learning"
 kicker: "Coursework"
 dek: "UCI Taiwan 2005 defaults. The model is standard. The interesting part is the seven agent pipeline that wrote the paper."
-year: 2026
+date: 2026-04-01
 role: "Solo, NJIT Math 478"
 stack: ["R", "tidymodels", "ranger", "Claude Code", "LaTeX"]
 links:
   github: "https://github.com/danijeun/credit-card-default-classification"
 status: "shipped"
 featured: false
-order: 9
-pullQuote: "The model is competent. The system that wrote about the model is the part I'd actually want a reader to look at."
+order: 11
 whatBroke: "The style auditor agent scans for hyphens, em dashes, tricolons, participial openers, and any paragraph whose sentence length standard deviation falls under seven. Then it rewrites and rescans until three consecutive passes come back clean. Three consecutive. That number is in the spec because the first pass was never clean and neither was the second. An agent told to write like a human writes like an AI by default, and only stops once you make it audit itself in a loop. The model in the paper took an afternoon. Getting the prose past its own auditor took a lot longer than that."
 ---
+
+import roc from "../../assets/projects/credit-roc.png";
 
 The course wanted a credit risk write up. Logistic regression, a decision tree, a random forest, on the UCI Taiwan 2005 default panel. Thirty thousand cardholders, 22 percent default rate. The kind of dataset that gets assigned because every step in the process is well documented and the right answer is already in the literature.
 
@@ -31,6 +33,8 @@ The rule that no agent both writes and checks its own output is enforced by sent
 Three. Logistic regression as the audit friendly baseline. A pruned tree for an interpretable single path. A random forest tuned on a five fold cross validation grid.
 
 The forest wins on AUC and Brier (0.7655 and 0.1394). Logistic regression reports an odds ratio of 1.92 per unit increase in `PAY_0`, the most recent month's payment status. The strongest permutation importance is `avg_delinquency`, narrowly above `PAY_0` itself.
+
+<Figure src={roc} chart alt="ROC curves for a decision tree, a logistic regression and a random forest. The forest is slightly ahead." caption="ROC curves on the test set. The forest wins, but not by much." />
 
 <Sidebar title="What I'd do differently">
 The split is random, not temporal. In a real scorecard you'd hold out a future window. The features include sex, marital status, and age, which I'd drop under an ECOA constraint. A calibration curve should be in the report and isn't. 0.7655 AUC is fine for an undergrad project and not fine for a deployment.

@@ -1,56 +1,146 @@
 ---
-import { getCollection } from "astro:content";
-import ArticleCard from "../components/ui/ArticleCard.astro";
-import Byline from "../components/ui/Byline.astro";
-import Dek from "../components/ui/Dek.astro";
-import Headline from "../components/ui/Headline.astro";
-import Kicker from "../components/ui/Kicker.astro";
-import Masthead from "../components/ui/Masthead.astro";
-import SectionRule from "../components/ui/SectionRule.astro";
+import Cover from "../components/ui/Cover.astro";
+import ProjectCard from "../components/ui/ProjectCard.astro";
 import Base from "../layouts/Base.astro";
+import { AREAS, getProjects } from "../lib/projects";
 
-// The rail is driven by the `featured` flag in each project's frontmatter,
-// ordered by `order`. Promoting a story to the front page is a one line edit.
-const featured = (await getCollection("projects"))
-  .filter((p) => p.data.featured)
-  .sort((a, b) => (a.data.order ?? 100) - (b.data.order ?? 100));
+// The `featured` flag puts a project on this page, `order` sorts it.
+const featured = (await getProjects()).filter((p) => p.data.featured);
+const sections = AREAS.map((area) => ({
+  ...area,
+  projects: featured.filter((p) => p.data.area === area.name).slice(0, 3),
+}));
+const mosaic = featured.map((p) => p.id).slice(0, 8);
 ---
 
 <Base>
-  <Masthead />
+  <header class="wrap page-head">
+    <p class="t-meta">Master's student in Artificial Intelligence, NJIT</p>
+    <h1 class="t-hero">I build AI systems and find out where they fail</h1>
+    <p class="lead">
+      I'm Daniel Jeun. I work on retrieval and language models, and I write up every project with
+      the part that broke left in.
+    </p>
+    <div class="cta">
+      <a href="/projects" class="btn btn-soft">View all projects</a>
+      <a href="/about" class="btn btn-plain">About me <span aria-hidden="true">›</span></a>
+    </div>
+  </header>
 
-  <section class="mx-auto max-w-3xl px-6 pt-12 pb-16">
-    <Kicker tone="red">The lede</Kicker>
-    <Headline size="display" class="mt-4">
-      Daniel Jeun builds AI things, then writes about what broke.
-    </Headline>
-    <Dek class="mt-6">
-      An AI engineer finishing a Data Science degree at NJIT, épée on the side, building tools the
-      way a reporter writes a story: get the facts, cut the filler, file before deadline.
-    </Dek>
-    <Byline live location="Newark" class="mt-6" />
+  <div class="wrap">
+    <div class="mosaic" aria-hidden="true">
+      {mosaic.map((id) => <Cover id={id} />)}
+    </div>
+  </div>
+
+  <section class="wrap statement">
+    <p class="t-meta">Focus</p>
+    <h2 class="t-section">
+      Averages hide the people a system fails. The work I like best is finding those cases and
+      working out why.
+    </h2>
   </section>
 
-  <SectionRule class="mx-auto max-w-3xl" />
+  {
+    sections.map((s) => (
+      <section class="wrap area" aria-labelledby={s.slug}>
+        <div class="area-head">
+          <h2 id={s.slug} class="t-section">
+            {s.name}
+          </h2>
+          <p>{s.blurb}</p>
+        </div>
+        <div class="card-grid">
+          {s.projects.map((p) => (
+            <ProjectCard project={p} />
+          ))}
+        </div>
+      </section>
+    ))
+  }
 
-  <section class="mx-auto max-w-3xl px-6 py-10">
-    <Kicker>Featured</Kicker>
-    <div class="mt-2">
-      {
-        featured.map((p, i) => (
-          <ArticleCard
-            href={`/projects/${p.id}`}
-            kicker={p.data.kicker}
-            title={p.data.title}
-            dek={p.data.dek}
-            year={p.data.year}
-            size={i === 0 ? "lead" : undefined}
-          />
-        ))
-      }
-    </div>
-    <p class="mt-6 font-[var(--font-sans)] text-[var(--text-meta)] uppercase tracking-[0.12em]">
-      <a href="/projects">More from the desk &rarr;</a>
+  <section class="wrap statement">
+    <h2 class="t-section">Rather ask than read?</h2>
+    <p class="lead">
+      The chatbot answers from my own notes and says so when it doesn't know.
     </p>
+    <div class="cta">
+      <a href="/ask" class="btn btn-solid">Ask about me</a>
+      <a href="/contact" class="btn btn-plain">Write to me <span aria-hidden="true">›</span></a>
+    </div>
   </section>
 </Base>
+
+<style>
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+  .mosaic {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    max-width: 70.5rem;
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: 0.5rem;
+  }
+  .mosaic > :global(*) {
+    min-height: 0;
+  }
+  .mosaic > :global(:nth-child(1)) {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .mosaic > :global(:nth-child(2)) {
+    grid-area: 1 / 2 / 2 / 4;
+  }
+  .mosaic > :global(:nth-child(3)) {
+    grid-area: 1 / 4 / 2 / 5;
+  }
+  .mosaic > :global(:nth-child(4)) {
+    grid-area: 2 / 2 / 4 / 3;
+  }
+  .mosaic > :global(:nth-child(5)) {
+    grid-area: 2 / 3 / 3 / 4;
+  }
+  .mosaic > :global(:nth-child(6)) {
+    grid-area: 2 / 4 / 4 / 5;
+  }
+  .mosaic > :global(:nth-child(7)) {
+    grid-area: 3 / 1 / 4 / 2;
+  }
+  .mosaic > :global(:nth-child(8)) {
+    grid-area: 3 / 3 / 4 / 4;
+  }
+  .statement {
+    padding-block: 7.5rem;
+    text-align: center;
+  }
+  .statement .t-section {
+    max-width: 56rem;
+    margin: 1.75rem auto 0;
+  }
+  .statement .lead {
+    max-width: 37rem;
+    margin: 1rem auto 0;
+  }
+  .area + .area {
+    margin-top: 7.5rem;
+  }
+  .area-head {
+    max-width: 44rem;
+    margin: 0 auto 2.25rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .area-head p {
+    margin-top: 1.25rem;
+  }
+  .area:last-of-type + .statement {
+    padding-bottom: 0;
+  }
+</style>

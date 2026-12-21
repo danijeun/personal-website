@@ -2,6 +2,16 @@
 
 This file is the master plan and operating manual for the personal website project. It is also the contract between the orchestrator (you, Claude in this directory) and every sub agent that touches the codebase. Read it before doing anything. Update it when decisions change.
 
+> **December 2026 redesign. This block overrides anything below that disagrees.**
+>
+> - **Design:** modelled on openai.com/research, no longer the NYT format. Black and white, light and dark by system setting, colour only in covers and figures. Font is Figtree, self hosted. Tokens and type classes live in `src/styles/global.css`. Sections 5 and 6 are history.
+> - **Structure:** home (hero, cover mosaic, three areas), `/projects` (rows with area tabs), articles (contents list, 668px column, wide figures, "What broke", facts, keep reading), about, ask, contact, 404. The newspaper vocabulary ("the desk", "filed", "spiked") is gone.
+> - **Frontmatter:** `area` (Machine learning, Language models, Products), `kicker`, `date`, `dek`, `featured` (home page, at most three per area), `order`. `year`, `pullQuote` and `hero*` were removed. `/projects` sorts by date, home by `order`.
+> - **Covers:** every project needs an entry in `src/lib/covers.ts`, keyed by its slug.
+> - **Daniel:** M.S. in Artificial Intelligence at NJIT, expected May 2027. B.S. in Data Science finished May 2026. Fences **épée**, not sabre. If this changes, update `about.astro`, `index.astro`, `Base.astro`, `persona.ts`, `persona.md` and `qa/ask-eval.md`.
+> - **Projects:** 13 articles. Added `vector-search` and `football-without-xg`. The NJFA site is live. The exclusion list in section 4 still applies.
+> - Still in force: the voice rules in section 2, a "What broke" section on every project, the APIs and the RAG setup.
+
 Owner: Daniel Jeun Valenzuela (danijeun@gmail.com)
 GitHub: https://github.com/danijeun
 LinkedIn: https://www.linkedin.com/in/danijeun

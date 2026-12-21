@@ -1,0 +1,44 @@
+---
+import { type Project, formatDate, readingMinutes } from "../../lib/projects";
+import Cover from "./Cover.astro";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<a href={`/projects/${project.id}`} class="card">
+  <Cover id={project.id} class="card-cover" />
+  <h3 class="t-title">{project.data.title}</h3>
+  <p class="t-meta">
+    <span>{project.data.kicker}</span>
+    <time datetime={project.data.date.toISOString().slice(0, 7)} class="muted">
+      {formatDate(project.data.date)}
+    </time>
+    <span class="muted">{readingMinutes(project)} min read</span>
+  </p>
+</a>
+
+<style>
+  .card {
+    display: block;
+  }
+  .card :global(.card-cover) {
+    aspect-ratio: 1;
+    border-radius: 0.5rem;
+    transition: opacity 200ms ease;
+  }
+  .card:hover :global(.card-cover) {
+    opacity: 0.85;
+  }
+  h3 {
+    margin-top: 1rem;
+  }
+  .t-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin-top: 0.875rem;
+  }
+</style>
