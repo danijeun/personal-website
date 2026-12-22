@@ -1,6 +1,12 @@
 ---
 import AskWidget from "../components/islands/AskWidget.tsx";
 import Base from "../layouts/Base.astro";
+import { CHAT_ENABLED } from "../lib/site";
+
+// Rendered on request so the redirect below is a real one, not a static "Redirecting" page.
+export const prerender = false;
+
+if (!CHAT_ENABLED) return Astro.redirect("/contact");
 
 const starters = [
   "What is Daniel studying?",

@@ -16,7 +16,7 @@ export default defineConfig({
     mdx(),
     react(),
     sitemap({
-      filter: (page) => !page.includes("/dev/"),
+      filter: (page) => !page.includes("/dev/") && !page.includes("/ask"),
       changefreq: "monthly",
       priority: 0.7,
     }),

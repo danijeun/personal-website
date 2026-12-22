@@ -10,6 +10,7 @@ This file is the master plan and operating manual for the personal website proje
 > - **Covers:** one impressionist painting per project, a scene loosely tied to the topic (broken colour, coloured shadows, no black, visible brushwork). Not flat illustration: Daniel found that childish. Every project needs a square `src/assets/covers/<slug>.webp` and a description in `src/lib/covers.ts`. `home.webp` is the wide home page image. Copies are in Claude Design, "Project images for danijeun.com".
 > - **Daniel:** M.S. in Artificial Intelligence at NJIT, expected May 2027. B.S. in Data Science finished May 2026. Fences **épée**, not sabre. If this changes, update `about.astro`, `index.astro`, `Base.astro`, `persona.ts`, `persona.md` and `qa/ask-eval.md`.
 > - **Projects:** 13 articles. Added `vector-search` and `football-without-xg`. The NJFA site is live. The exclusion list in section 4 still applies.
+> - **Chatbot is hidden** since December 2026 (no Anthropic key on Vercel, `danijeun-rag.fly.dev` is not deployed). To bring it back, set both up and flip `CHAT_ENABLED` in `src/lib/site.ts`.
 > - Still in force: the voice rules in section 2, a "What broke" section on every project, the APIs and the RAG setup.
 
 Owner: Daniel Jeun Valenzuela (danijeun@gmail.com)
