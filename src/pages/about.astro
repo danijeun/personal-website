@@ -1,107 +1,93 @@
 ---
-import Base from "../layouts/Base.astro";
-import Masthead from "../components/ui/Masthead.astro";
-import Kicker from "../components/ui/Kicker.astro";
-import Headline from "../components/ui/Headline.astro";
-import Dek from "../components/ui/Dek.astro";
-import Byline from "../components/ui/Byline.astro";
-import SectionRule from "../components/ui/SectionRule.astro";
-import Figure from "../components/ui/Figure.astro";
-import FactBox from "../components/ui/FactBox.astro";
 import headshot from "../assets/headshot.jpg";
+import FactBox from "../components/ui/FactBox.astro";
+import Figure from "../components/ui/Figure.astro";
+import Base from "../layouts/Base.astro";
 
 const facts = [
-  { label: "Education", value: "B.S. Data Science, NJIT '26 &middot; accelerated M.S. in AI, NJIT '27 (or M.S. Applied AI, UC3M Madrid '27)" },
+  {
+    label: "Now",
+    value: "M.S. Artificial Intelligence, New Jersey Institute of Technology, expected May 2027",
+  },
+  { label: "Before", value: "B.S. Data Science, NJIT, May 2026, cum laude" },
+  {
+    label: "Experience",
+    value: "GenAI developer intern, Qatar Computing Research Institute, summer 2025",
+  },
+  { label: "Athletics", value: "Épée, NJIT Men's Fencing, NCAA Division I" },
   { label: "Based", value: "Newark, NJ" },
-  { label: "Athletics", value: "NJIT Men's Fencing, NCAA Division I, &eacute;p&eacute;e, '26" },
-  { label: "Looking for", value: "AI / ML engineer roles, summer and full time" },
+  { label: "Looking for", value: "AI and ML engineering roles, summer and full time" },
   {
     label: "Reach me",
     value:
-      '<a href="mailto:danijeun@gmail.com">danijeun@gmail.com</a> &middot; <a href="https://github.com/danijeun">GitHub</a> &middot; <a href="https://www.linkedin.com/in/danijeun">LinkedIn</a>',
+      '<a href="mailto:danijeun@gmail.com">danijeun@gmail.com</a>, <a href="https://github.com/danijeun">GitHub</a>, <a href="https://www.linkedin.com/in/danijeun">LinkedIn</a>',
   },
 ];
 ---
 
 <Base
   title="About"
-  description="Daniel Jeun Valenzuela. AI engineer at NJIT, épée fencer on the side."
+  description="Daniel Jeun is a Master's student in Artificial Intelligence at NJIT who builds AI systems and studies how they fail."
 >
-  <Masthead />
-
-  <article class="mx-auto max-w-3xl px-6 pt-10 pb-24">
-    <Kicker tone="red">The author</Kicker>
-    <Headline size="display" class="mt-3">About Daniel Jeun.</Headline>
-    <Dek class="mt-5">
-      Builds AI tools, studies Data Science at NJIT, and spends a few evenings a week trying to
-      hit people with an épée.
-    </Dek>
-    <Byline live location="Newark" class="mt-6" />
-    <SectionRule class="mt-8" />
-
-    <Figure
-      src={headshot}
-      alt="Daniel Jeun, looking at the camera."
-      caption="Daniel Jeun. Newark, 2026."
-    />
-
-    <div class="prose-article">
-      <p>
-        I'm Daniel. I am finishing a B.S. in Data Science at the New Jersey Institute of
-        Technology, graduating in the spring of 2026. From there I roll straight into NJIT's
-        accelerated M.S., aiming to wrap it in 2027 with a focus on AI. If the timing slips I'll
-        head to Madrid for a Master in Applied Artificial Intelligence at UC3M and finish there in
-        2027 instead. Either way, 2027.
+  <article>
+    <header class="wrap page-head">
+      <p class="t-meta">About</p>
+      <h1 class="t-hero">Daniel Jeun</h1>
+      <p class="lead">
+        Master's student in Artificial Intelligence at NJIT. I build AI systems, and I fence.
       </p>
-      <p>
-        Most of what I build sits in the same intersection: large language models doing useful work
-        with the help of real data. Foresee turns a spreadsheet into a model report. Fanar MCP
-        teaches an LLM that does not have function calling how to call functions anyway. Brisca is
-        a card game I built in a weekend because I missed game night in Spain. The pattern is to
-        ship something I would actually use, then write down what broke.
+      <p class="resume">
+        <a href="/Daniel_Jeun_Resume.pdf" class="btn btn-soft" download>Download resume (PDF)</a>
       </p>
-      <p>
-        On the research side I'm a member of the DS 493 Capstone team at NJIT's Center for Big
-        Data. The project tunes a weather simulation with reinforcement learning, using a neural
-        surrogate so the real fourteen hour simulation only runs when the agent is confident. The
-        goal is a journal paper this year.
-      </p>
-      <p>
-        Off the laptop I fence épée for NJIT's NCAA Division I team. It is an unhinged sport and I
-        recommend it.
-      </p>
-      <p>
-        If you want to talk, the email is below. The chatbot at <a href="/ask">/ask</a> can answer
-        most questions about my background using my own writing as the source. If it can't, it
-        will say so and point you at me directly.
-      </p>
+    </header>
+    <div class="wrap">
+      <div class="column prose">
+        <div class="portrait">
+          <Figure src={headshot} alt="Daniel Jeun, looking at the camera." />
+        </div>
+        <p>
+          I'm Daniel. I'm doing a Master's in Artificial Intelligence at the New Jersey Institute of
+          Technology, and I expect to finish in May 2027. I stayed on after my B.S. in Data Science,
+          which I finished here in May 2026.
+        </p>
+        <p>
+          The work I like best starts where the documentation ends. In the summer of 2025 I interned
+          at the Qatar Computing Research Institute, on Fanar, an Arabic language model that couldn't
+          call tools. I spent the first weeks looking for a library that fixed that. There wasn't
+          one, so I taught it with prompts instead. That became <a href="/projects/fanar-mcp"
+            >Fanar MCP</a
+          >.
+        </p>
+        <p>
+          Lately I've been more interested in failure. <a href="/projects/vector-search"
+            >Vector search</a
+          > gets some people's questions wrong far more often than its average suggests, and nothing
+          in the system tells you. <a href="/projects/wrf-rl">Tuning a weather simulation</a> with reinforcement
+          learning took three broken training runs before one worked. I write those parts down too.
+        </p>
+        <p>
+          Off the laptop I fence épée, and I've captained NJIT's Division I team for two seasons.
+          It's an unhinged sport and I recommend it.
+        </p>
+        <p>
+          The <a href="/ask">chatbot</a> can answer most questions about my background. If it can't, it'll
+          say so, and you can <a href="/contact">write to me</a> instead.
+        </p>
+        <FactBox rows={facts} />
+      </div>
     </div>
-
-    <FactBox title="The facts" rows={facts} />
   </article>
 </Base>
 
 <style>
-  .prose-article {
-    hyphens: none;
-    text-justify: inter-word;
+  .resume {
+    margin-top: 2rem;
   }
-  .prose-article > p {
-    font-family: var(--font-serif);
-    font-size: var(--text-body);
-    line-height: 1.65;
-    margin-top: 1.1rem;
-    text-align: justify;
+  .portrait {
+    max-width: 22rem;
+    margin-inline: auto;
   }
-  .prose-article > p:first-of-type::first-letter {
-    font-family: var(--font-serif);
-    font-weight: 500;
-    float: left;
-    font-size: 4.4em;
-    line-height: 0.9;
-    padding: 0.05em 0.08em 0 0;
-    margin-top: 0.05em;
-    color: var(--color-ink);
-    font-variation-settings: "opsz" 72;
+  .portrait :global(figure) {
+    margin-block: 0 3rem;
   }
 </style>

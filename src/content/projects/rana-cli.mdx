@@ -1,18 +1,18 @@
 ---
-title: "A CLI for the people who hit Claude usage limits at 2am."
+title: "I lost three afternoons juggling AI accounts, so I built a tool"
+area: "Language models"
 kicker: "Developer tools"
-dek: "Switch between multiple Claude and Codex accounts, watch sessions live, see where the monthly budget is going."
-year: 2026
+dek: "Rana switches between Claude and Codex accounts, shows sessions live, and tracks where the budget is going."
+date: 2026-03-01
 role: "Solo"
 stack: ["TypeScript", "Node", "Commander", "Express", "SQLite"]
 links:
   github: "https://github.com/danijeun/rana-cli"
   npm: "https://www.npmjs.com/package/rana-cli"
 status: "shipped"
-featured: false
+featured: true
 order: 9
-pullQuote: "The first version of this tool existed because I was bouncing between three project folders, reading JSONL files by hand."
-whatBroke: "<em>Daniel: the phantom session filter in the changelog implies the first pass surfaced empty queue only files. Write the real version of that.</em>"
+whatBroke: "The session monitor reads Claude Code's JSONL files straight off disk with no API, which is what makes it work offline and also what made the first version wrong. Plenty of those files exist but hold nothing except queue operations. They turned up in the tree as live agents doing no work, so the dashboard would report a busy team while nothing at all was running. The changelog calls it phantom sessions filtered. That's a polite way of saying the tool spent a week confidently lying to me about my own machine."
 ---
 
 You buy Claude Pro for one account. You also have a work account on a different email. Codex is open in a third terminal. Each one has its own usage limit, its own session log, its own JSONL files buried under `~/.claude/projects/`. Switching between them means rewriting environment variables and tailing four log files at once.

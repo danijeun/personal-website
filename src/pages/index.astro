@@ -1,59 +1,250 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "../assets/home-portrait.jpg";
+import ProjectCard from "../components/ui/ProjectCard.astro";
 import Base from "../layouts/Base.astro";
-import Masthead from "../components/ui/Masthead.astro";
-import Kicker from "../components/ui/Kicker.astro";
-import Headline from "../components/ui/Headline.astro";
-import Dek from "../components/ui/Dek.astro";
-import Byline from "../components/ui/Byline.astro";
-import SectionRule from "../components/ui/SectionRule.astro";
-import ArticleCard from "../components/ui/ArticleCard.astro";
+import { cover } from "../lib/covers";
+import { AREAS, getProjects } from "../lib/projects";
+
+// The `featured` flag puts a project on this page, `order` sorts it.
+const featured = (await getProjects()).filter((p) => p.data.featured);
+const sections = AREAS.map((area) => ({
+  ...area,
+  projects: featured.filter((p) => p.data.area === area.name).slice(0, 3),
+}));
+const hero = cover("home");
+
+const background = [
+  { when: "Now", what: "M.S. in Artificial Intelligence, NJIT", more: "Expected May 2027." },
+  {
+    when: "Summer 2025",
+    what: "GenAI developer intern, Qatar Computing Research Institute",
+    more: "I taught an Arabic language model to use tools.",
+  },
+  { when: "2022 to 2026", what: "B.S. in Data Science, NJIT", more: "Cum laude." },
+  {
+    when: "Off the laptop",
+    what: "Épée, NJIT Men's Fencing",
+    more: "Division I. Captain for two seasons.",
+  },
+];
 ---
 
 <Base>
-  <Masthead />
-
-  <section class="mx-auto max-w-3xl px-6 pt-12 pb-16">
-    <Kicker tone="red">The lede</Kicker>
-    <Headline size="display" class="mt-4">
-      Daniel Jeun builds AI things, then writes about what broke.
-    </Headline>
-    <Dek class="mt-6">
-      An AI engineer finishing a Data Science degree at NJIT, épée on the side, building tools the
-      way a reporter writes a story: get the facts, cut the filler, file before deadline.
-    </Dek>
-    <Byline live location="Newark" class="mt-6" />
-  </section>
-
-  <SectionRule class="mx-auto max-w-3xl" />
-
-  <section class="mx-auto max-w-3xl px-6 py-10">
-    <Kicker>Featured</Kicker>
-    <div class="mt-2">
-      <ArticleCard
-        href="/projects/foresee"
-        kicker="Machine learning"
-        title="Foresee turns a CSV into an ML report in sixty seconds."
-        dek="React, Flask, Snowflake, Gemini 2.5. AI ranks the targets, three models train in parallel, the user gets a PDF."
-        year={2025}
-        size="lead"
-      />
-      <ArticleCard
-        href="/projects/fanar-mcp"
-        kicker="LLM infrastructure"
-        title="Function calling for an LLM that doesn't natively do it."
-        dek="A prompt engineering layer that bridges Fanar to the Model Context Protocol, plus an npm published server."
-        year={2025}
-      />
-      <ArticleCard
-        href="/projects/lets-play-brisca"
-        kicker="Hackathon"
-        title="Let's Play Brisca."
-        dek="48 hours, a Spanish deck I had to draw myself, and an AI that conserves trump cards like my friends do."
-        year={2025}
+  <header class="wrap intro">
+    <div class="intro-text">
+      <h1>Daniel Jeun</h1>
+      <p class="t-section">I build AI systems and find out where they fail.</p>
+      <p class="lead">
+        I'm a Master's student in Artificial Intelligence at NJIT, in Newark.
+      </p>
+      <ul class="links">
+        <li><a href="mailto:danijeun@gmail.com" class="btn btn-solid">Email me</a></li>
+        <li><a href="https://github.com/danijeun" class="btn btn-soft">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/danijeun" class="btn btn-soft">LinkedIn</a></li>
+        <li><a href="/Daniel_Jeun_Resume.pdf" class="btn btn-soft" download>Resume</a></li>
+      </ul>
+    </div>
+    <div class="portrait">
+      <Image
+        src={portrait}
+        alt="Daniel Jeun in a navy shirt and earbuds, looking down at the camera."
+        widths={[256, 400, 800, 1200]}
+        sizes="(min-width: 48rem) 24rem, 8rem"
+        loading="eager"
       />
     </div>
-    <p class="mt-6 font-[var(--font-sans)] text-[var(--text-meta)] uppercase tracking-[0.12em]">
-      <a href="/projects">More from the desk &rarr;</a>
+  </header>
+
+  <div class="wrap">
+    <Image
+      src={hero.src}
+      alt={hero.alt}
+      widths={[800, 1200, 1800, 2400]}
+      sizes="(max-width: 40rem) 160vw, 94vw"
+      quality={78}
+      loading="eager"
+      fetchpriority="high"
+      class="hero-image"
+    />
+  </div>
+
+  <section class="wrap background" aria-labelledby="background">
+    <div>
+      <h2 id="background" class="t-section">A bit about me</h2>
+      <p>
+        Averages hide the people a system fails. The work I like best is finding those cases and
+        working out why.
+      </p>
+      <a href="/about" class="btn btn-soft">More about me</a>
+    </div>
+    <dl>
+      {
+        background.map((b) => (
+          <div>
+            <dt class="t-meta muted">{b.when}</dt>
+            <dd>
+              <strong>{b.what}</strong>
+              <span class="muted">{b.more}</span>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <div class="wrap work-head">
+    <h2 class="t-hero">Projects</h2>
+    <a href="/projects" class="btn btn-soft">View all projects</a>
+  </div>
+
+  {
+    sections.map((s) => (
+      <section class="wrap area" aria-labelledby={s.slug}>
+        <div class="area-head">
+          <h3 id={s.slug} class="t-section">
+            {s.name}
+          </h3>
+          <p>{s.blurb}</p>
+        </div>
+        <div class="card-grid">
+          {s.projects.map((p) => (
+            <ProjectCard project={p} level="h4" />
+          ))}
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="wrap reach">
+    <h2 class="t-hero">Say hello</h2>
+    <p class="lead">
+      I'm looking for AI and ML engineering roles, summer and full time. Write to me, or ask the
+      chatbot first. It answers from my own notes and says so when it doesn't know.
     </p>
+    <ul class="links">
+      <li><a href="/contact" class="btn btn-solid">Write to me</a></li>
+      <li><a href="/ask" class="btn btn-soft">Ask the chatbot</a></li>
+    </ul>
   </section>
 </Base>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 2rem;
+    padding-block: 2.5rem 3rem;
+  }
+  h1 {
+    font-size: clamp(3.25rem, 9.5vw, 8rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+  .intro .t-section {
+    margin-top: 1.5rem;
+  }
+  .lead {
+    max-width: 35rem;
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+    text-wrap: pretty;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+  .portrait {
+    order: -1;
+    width: 8rem;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 0.5rem;
+  }
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+  .background {
+    display: grid;
+    gap: 2.5rem 1.5rem;
+    padding-block: 6rem;
+  }
+  .background p {
+    max-width: 24rem;
+    margin-block: 1rem 1.5rem;
+  }
+  dl > div {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    padding-block: 1.125rem;
+    border-top: 1px solid var(--line);
+  }
+  dl > div:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    padding-top: 0.125rem;
+  }
+  dd strong {
+    display: block;
+    font-weight: 500;
+  }
+  .work-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .area {
+    margin-top: 3rem;
+  }
+  .area + .area {
+    margin-top: 5.5rem;
+  }
+  .area-head {
+    max-width: 36rem;
+    margin-bottom: 1.75rem;
+    text-wrap: pretty;
+  }
+  .area-head p {
+    margin-top: 0.5rem;
+  }
+  .reach {
+    padding-top: 7.5rem;
+  }
+  @media (max-width: 40rem) {
+    .hero-image {
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+    }
+  }
+  @media (min-width: 48rem) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      padding-block: 4rem 3.5rem;
+    }
+    .portrait {
+      order: 0;
+      width: clamp(14rem, 26vw, 24rem);
+    }
+    .background {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      padding-block: 7rem;
+    }
+    dl > div {
+      grid-template-columns: 9rem minmax(0, 1fr);
+    }
+  }
+</style>

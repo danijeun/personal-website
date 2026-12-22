@@ -33,3 +33,6 @@ playwright/.cache/
 rag-service/.venv/
 rag-service/__pycache__/
 rag-service/*.pyc
+# staged at build time by build.sh — do not commit
+rag-service/rag/
+rag-service/embeddings/

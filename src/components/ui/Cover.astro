@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import { cover } from "../../lib/covers";
+
+interface Props {
+  id: string;
+  class?: string;
+  // Set when the image stands next to the project's title and adds nothing to it.
+  decorative?: boolean;
+  eager?: boolean;
+  sizes?: string;
+}
+const {
+  id,
+  class: className = "",
+  decorative = false,
+  eager = false,
+  sizes = "(max-width: 40rem) 92vw, 30rem",
+} = Astro.props;
+const { src, alt } = cover(id);
+---
+
+<Image
+  src={src}
+  alt={decorative ? "" : alt}
+  widths={[400, 640, 960, 1200]}
+  sizes={sizes}
+  quality={80}
+  loading={eager ? "eager" : "lazy"}
+  decoding="async"
+  class={`cover ${className}`}
+/>
+
+<style>
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+</style>

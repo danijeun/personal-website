@@ -1,17 +1,17 @@
 ---
-title: "Foresee turns a CSV into an ML report in sixty seconds."
-kicker: "Machine learning"
-dek: "AutoML that ranks likely targets with Gemini and returns a trained model plus a readable PDF in about a minute."
-year: 2025
+title: "Upload a spreadsheet, get a trained model in about a minute"
+area: "Products"
+kicker: "AutoML"
+dek: "Foresee ranks the columns worth predicting, trains three models, and writes the report as a PDF."
+date: 2025-10-01
 role: "With Mariano Ramos"
 stack: ["Python", "React", "Flask", "Snowflake", "Gemini 2.5", "XGBoost"]
 links:
   github: "https://github.com/danijeun/foresee-app"
 status: "shipped"
 featured: true
-order: 1
-pullQuote: "The whole thing started because I got tired of writing the same five cells of pandas code at the start of every project."
-whatBroke: "Snowflake's free tier connection pool died once three EDA jobs ran in parallel. I queued them. Gemini also confidently picked the only column in a one column CSV as both the target and the feature, which was funny until it wasn't. <em>Daniel: replace this with the real story when you have a minute.</em>"
+order: 6
+whatBroke: "Snowflake's free tier connection pool died once three EDA jobs ran in parallel. I queued them. Gemini also confidently picked the only column in a one column CSV as both the target and the feature, which was funny until it wasn't."
 ---
 
 Upload a CSV. The system runs a full exploratory analysis on Snowflake while Gemini 2.5 reads the schema and ranks the top five columns most worth predicting. You pick one. Three models train, one after the other: a Logistic Regression, a Decision Tree, and an XGBoost. You get back a PDF with metrics, confusion matrices, feature importances, and a short business rationale.
@@ -33,5 +33,3 @@ Each one trains, validates, and produces SHAP values for the top features. The P
 <Sidebar title="What I'd do differently">
 The biggest single shortcut was assuming the user's CSV was clean enough to train on after one preprocessing pass. About half are. The other half need a second look, and I'd surface that decision instead of hiding it. There is also a long discussion to be had about whether the AI ranked target is actually a good target, which Gemini cannot fully answer alone.
 </Sidebar>
-
-The `whatBroke` field below is a placeholder until I get the real text from Daniel.

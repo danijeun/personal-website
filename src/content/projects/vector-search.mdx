@@ -1,0 +1,60 @@
+---
+title: "We gave AI search the answer. It still missed the rest"
+area: "Machine learning"
+kicker: "Research"
+dek: "Three nearest neighbor methods, 118 controlled settings, and an average recall number that hides the worst queries."
+date: 2026-12-01
+role: "With Akhilesh Kocherla, NJIT CS 634"
+stack: ["Python", "FAISS", "hnswlib", "NumPy", "MS MARCO", "DBpedia"]
+links:
+  github: "https://github.com/danijeun/vector-search-failure-modes"
+  paper: "https://github.com/danijeun/vector-search-failure-modes/blob/main/reports/final_report.pdf"
+status: "shipped"
+featured: true
+order: 1
+whatBroke: "Our own explanation. Our guess in week three was that hubs were to blame, a few popular vectors pulling every search toward them. So we centered the vectors, which does reduce hubs, and recall didn't move. It went from 0.81 to 0.80. The idea was wrong, and the final report says so. The fixes didn't hold up much better. A bigger graph plus past questions as extra nodes took recall from 0.902 to 0.949 at the same search setting, which looks like a win until you compare at equal speed. At 3,000 queries a second it scored 0.902 against 0.908 for the version we started with. Every link you add also slows the search down."
+---
+
+import dimension from "../../assets/projects/vector-search-dimension.png";
+import paths from "../../assets/projects/vector-search-paths.png";
+import size from "../../assets/projects/vector-search-size.png";
+
+Every chatbot that looks things up before answering depends on a nearest neighbor search. You turn the question into a vector and ask which stored vectors sit closest. Checking all of them is slow, so real systems use an approximate index and report one number for how often it's right.
+
+Akhilesh Kocherla and I wanted to know what that number hides. We tested exact search with trees, locality sensitive hashing and HNSW, the graph index most vector databases use. The data was partly synthetic and partly real text embeddings from Cohere and OpenAI.
+
+## Columns aren't the problem
+
+People blame high dimensions, and embeddings do have a lot of columns. That turned out to be the wrong thing to count. What matters is intrinsic dimension, roughly how many directions the data really varies in.
+
+On random Gaussian data, HNSW recall fell from 1.00 at 8 dimensions to 0.02 at 1,024. Then we built data with 1,024 columns and an intrinsic dimension of 8. Every method found it easy.
+
+<Figure src={dimension} chart wide alt="Six line charts against dimension. Recall collapses for Gaussian data as dimension grows and stays at 1.0 when intrinsic dimension is held at 8." caption="The green line has up to 1,024 columns but an intrinsic dimension of 8. It never becomes hard." />
+
+It also means that chopping an embedding short doesn't buy an easier search. We cut OpenAI vectors from 3,072 dimensions to 64. The intrinsic dimension barely moved, HNSW got worse, and even a perfect search at 64 dimensions kept only 22 percent of the true neighbors.
+
+## Real questions are harder than the benchmark
+
+Benchmarks usually test an index with held out rows from the same data. Users don't type held out rows. They type questions.
+
+We indexed 200,000 passages and searched with both. Real Bing questions needed about twice the search effort of held out passages to reach the same recall. The gap also grows. From 12,500 passages to 200,000, the effort stayed flat for passages and rose from 24 to 35 for questions.
+
+<Figure src={size} chart wide alt="Three line charts against collection size. The effort HNSW needs is flat for passages and climbs for user questions." caption="Left: the search effort HNSW needs for 90 percent recall, as the collection grows." />
+
+## Where the search goes wrong
+
+The obvious suspect is a search that gets lost on the way. To check, we wrote our own HNSW search over the FAISS graph, so we could choose where it started. Then we started it at the right answer. Recall went up by 0.01.
+
+So the route is fine. The trouble is the destination. For a hard query, the ten true neighbors are barely linked to one another, so a search that finds one of them has few ways to reach the rest. Queries whose neighbors shared two links or fewer had a recall of 0.58. With more than twenty links it was 0.99.
+
+<Figure src={paths} chart wide alt="Three charts. A better starting point barely changes recall, recall rises with links among the true neighbors, and centering does not help." caption="Starting at the answer barely helps. Links among the true neighbors do." />
+
+## What I'd tell someone building on this
+
+Test with the questions your users ask, not with rows you held back. Look at the worst queries as well as the mean. If memory is the issue, compress with PCA and rerank against the full vectors. That got us 0.96 recall at about twice the speed of searching all 3,072 dimensions.
+
+And if your users' questions don't look like your documents, search longer. We tried cleverer things. At equal speed, none of them beat it.
+
+<Sidebar title="Limits">
+We tested one graph method and one hashing family, on collections of up to 200,000 vectors, because the machine had 7.8 GB of memory. The hashing code is Python, so we compared how much work it did instead of how long it took. We used Claude Code to help run the experiments and check the results.
+</Sidebar>

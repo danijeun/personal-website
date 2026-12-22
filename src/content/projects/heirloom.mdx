@@ -1,8 +1,9 @@
 ---
-title: "A scribe for a language that's almost gone."
+title: "AI reads grandma's handwriting, and she corrects it out loud"
+area: "Language models"
 kicker: "Hackathon"
-dek: "Claude transcribes the handwriting. The elder records the word. The page holds both, before the voice is gone."
-year: 2026
+dek: "Claude transcribes a family notebook and flags the words it isn't sure of. The recordings have the last say."
+date: 2026-04-01
 role: "Solo, Claude Builder Club"
 stack: ["FastAPI", "React", "Claude Opus 4.7", "SQLite", "Railway"]
 links:
@@ -10,9 +11,8 @@ links:
   live: "https://heirloom-production-92b1.up.railway.app/"
 status: "shipped"
 featured: true
-order: 6
-pullQuote: "OCR can read the page. Translation can guess the meaning. Neither one knows how a word is supposed to sound in the mouth of someone who grew up with it."
-whatBroke: "<em>Daniel: write this. The honest version is in the commit log somewhere between 'honor EXIF orientation' and 'stop iOS selection bubble on highlighted spans'.</em>"
+order: 3
+whatBroke: "Ten hours, so the git history isn't flattering. There's a commit called remove all merge conflict markers from Artifact.tsx, which means at some point I shipped a file with merge conflict markers still in it. The deploy fought back for about an hour after that: system dependencies missing from the Dockerfile, a requirements file that didn't match, a lockfile out of sync so npm ci refused to run. The interesting bug came later. Photos taken on a phone arrived rotated, because iPhones store orientation in EXIF metadata instead of in the pixels, so Claude was being handed sideways handwriting and asked to read it. Two lines to fix. An hour to work out that the model wasn't the problem."
 ---
 
 A family has a notebook. A grandmother wrote it in a regional dialect that nobody under fifty still speaks fluently. The OCR apps mangle it. Google Translate doesn't recognize half the words. The dictionary it would belong to does not exist.

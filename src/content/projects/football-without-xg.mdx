@@ -1,0 +1,50 @@
+---
+title: "The expected goals data vanished mid season, so we rebuilt it"
+area: "Machine learning"
+kicker: "Coursework"
+dek: "A football dataset lost 165 of its 267 columns overnight. We tested how much the leftovers could still tell us."
+date: 2026-12-01
+role: "With Nidhi Sakpal and Bhavyaa Saxena, NJIT DS 675"
+stack: ["Python", "scikit-learn", "pandas", "statsmodels"]
+links:
+  github: "https://github.com/danijeun/football_without_xg"
+  paper: "https://github.com/danijeun/football_without_xg/blob/main/reports/milestone4/Milestone4_Report.pdf"
+  demo: "https://drive.google.com/file/d/1p2cr9SjlRIXXm5ZMs9cODUCvHs62_mM4/view?usp=sharing"
+status: "shipped"
+featured: true
+order: 4
+whatBroke: "A column changed its meaning and kept its name. In the old files <code>Fld</code> counts chances created from fouls drawn, about one per season. In the new files the same name means all fouls drawn, about fourteen. Nothing crashes. The model just reads a different statistic and gets worse. Mapping it correctly took our position classifier from a macro F1 of 0.502 to 0.670 on the final 2025/26 file. The second one was entirely ours. We fed our rebuilt expected goals into the position classifier and the score jumped to 0.84. The expected goals model takes position as an input. We'd handed the classifier the answer. With position removed, the extra feature added nothing."
+---
+
+import h2h from "../../assets/projects/football-head-to-head.png";
+import xg from "../../assets/projects/football-xg.png";
+
+In January 2026 FBref lost its supply of advanced football statistics. A popular Kaggle dataset built on it went from 267 columns to 102 in the middle of the season. Expected goals went, along with passing, possession and defending.
+
+Most public models on that data either stopped working or kept running on whatever was left. Nidhi Sakpal, Bhavyaa Saxena and I took the second group as a warning and asked a narrower question. How much of what the lost columns said can you rebuild from the basic ones, if you only ever test on a season the model hasn't seen?
+
+## Getting expected goals back
+
+Expected goals, or xG, scores each shot by how likely it was to go in. We trained on 2024/25, when it still existed, using shots, penalties, minutes and a few other basic counts. Goals were never an input, so we could compare the two later without going in circles.
+
+On the next season the rebuilt number explained 87 percent of the variance in the real one. Counting shots and multiplying by the league average gets you 70.
+
+<Figure src={xg} chart alt="Scatter plot of recovered against true expected goals for 1,407 players, close to the diagonal." caption="Each dot is a player in 2025/26. On the dashed line, the rebuilt value is exactly right." />
+
+The error bars are a little too confident. They were meant to cover 80 percent of players and covered 74.6.
+
+## What doesn't come back
+
+Position is the counterexample. With all 267 columns, a model can tell forwards, midfielders and defenders apart with a macro F1 of 0.911. With the basic columns we got to 0.701. Midfielders are the problem, since they look a bit like everyone. Some information really did leave with the data.
+
+## Against the public notebooks
+
+We reran two newer Kaggle notebooks unchanged and scored our models on their exact test rows.
+
+On the first, which picks out the top third of players by goals and assists, ours reached an AUC of 0.822 against 0.596. The second predicts goals for 2026/27 and trains inside that same season. Ours had never seen it. Theirs scored 0.657 and ours 0.621, close enough that the difference could be noise. I'd call that a tie.
+
+<Figure src={h2h} chart wide alt="Bar charts comparing our models with two Kaggle notebooks. Ours lead clearly on the classifier and tie on goals and assists." caption="Blue is ours, trained only on past seasons. Orange is the notebook author's code, rerun on the same data." />
+
+<Sidebar title="What I'd do differently">
+I'd compare every column's meaning between file versions on day one. Matching names wasn't enough, and one of the three results in our earlier milestone report was affected by it. There's a test for it now.
+</Sidebar>

@@ -1,23 +1,25 @@
 ---
-title: "Function calling for an LLM that doesn't natively support it."
+title: "This AI couldn't use tools, so I taught it with a prompt"
+area: "Language models"
 kicker: "LLM infrastructure"
 dek: "A prompt layer that teaches Fanar, an LLM without function calling, to speak the Model Context Protocol."
-year: 2025
-role: "Hackathon team"
+date: 2025-09-01
+role: "Internship at QCRI and a hackathon team"
 stack: ["TypeScript", "JavaScript", "MCP", "Fanar API", "npm"]
 links:
   github: "https://github.com/danijeun/fanar-mcp-app"
   npm: "https://www.npmjs.com/package/@danijeun/fanar-mcp-server"
 status: "shipped"
 featured: true
-order: 2
-pullQuote: "Fine tuning was the obvious answer. Prompting was the better one."
-whatBroke: "<em>Daniel: write this section. The strongest version is the moment when the prompt engineering trick first worked end to end.</em>"
+order: 7
+whatBroke: "The honest limitation is the thing the whole project sits on. A prompt layer that teaches a model to emit structured calls will never be as reliable as a model trained to emit them. It's cheap, it's reversible, and you can point it at a new model in an afternoon. It's also a translation step, and when it fails it fails quietly. The model answers in prose and the tool never gets called. If I picked this up again I'd spend the time on a strict parser and a retry path instead of on a longer prompt."
 ---
 
 Most modern LLMs ship with native function calling. Fanar, the Arabic centric Islamic AI assistant, does not. That makes it a poor fit for the Model Context Protocol out of the box, since MCP assumes the model can produce a structured tool call on demand.
 
 The usual fix is to fine tune. The fine tune is expensive and irreversible, which is the wrong tradeoff for a research demo.
+
+I worked on this in two settings, a summer internship at the Qatar Computing Research Institute and a hackathon.
 
 ## The trick
 

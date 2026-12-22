@@ -1,25 +1,18 @@
----
-interface Props {
-  attribution?: string;
-  class?: string;
-}
-const { attribution, class: className = "" } = Astro.props;
----
-
-<blockquote
-  class={`my-12 py-6 border-y border-[var(--color-rule)] text-center ${className}`}
->
-  <p
-    class="font-[var(--font-serif)] italic text-3xl md:text-4xl leading-[1.2] text-[var(--color-ink)]"
-    style="font-variation-settings: 'opsz' 72;"
-  >
-    <slot />
-  </p>
-  {
-    attribution && (
-      <footer class="mt-4 font-[var(--font-sans)] text-[var(--text-meta)] text-[var(--color-meta)] uppercase tracking-[0.12em]">
-        — {attribution}
-      </footer>
-    )
-  }
+<blockquote>
+  <slot />
 </blockquote>
+
+<style>
+  blockquote {
+    margin-block: 2.5rem;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+  blockquote :global(p) {
+    font-size: inherit;
+    line-height: inherit;
+  }
+</style>

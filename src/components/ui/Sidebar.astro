@@ -1,34 +1,36 @@
 ---
 interface Props {
   title?: string;
-  class?: string;
+  id?: string;
 }
-const { title, class: className = "" } = Astro.props;
+const { title, id } = Astro.props;
 ---
 
-<aside
-  class={`my-10 p-6 bg-[var(--color-tint)] ${className}`}
-  style="border-left: 3px solid var(--color-ink);"
->
-  {
-    title && (
-      <p class="font-[var(--font-sans)] uppercase tracking-[0.18em] text-[var(--text-kicker)] font-semibold text-[var(--color-ink)] mb-3">
-        {title}
-      </p>
-    )
-  }
-  <div class="font-[var(--font-serif)] text-[1rem] leading-[1.55] text-[var(--color-ink)] sidebar-content">
-    <slot />
-  </div>
+<aside id={id}>
+  {title && <h2 class="t-title">{title}</h2>}
+  <slot />
 </aside>
 
 <style>
-  .sidebar-content {
-    text-align: justify;
-    hyphens: none;
-    text-justify: inter-word;
+  aside {
+    margin-block: 2.5rem;
+    padding: 1.75rem;
+    border-radius: 0.5rem;
+    background: var(--surface);
   }
-  .sidebar-content :global(p + p) {
-    margin-top: 0.75rem;
+  @media (min-width: 640px) {
+    aside {
+      padding: 2rem 2.25rem;
+    }
+  }
+  aside h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+  }
+  aside :global(p) {
+    font-size: 1rem;
+  }
+  aside :global(p + p) {
+    margin-top: 1rem;
   }
 </style>

@@ -24,7 +24,7 @@ function rateLimit(ip: string): boolean {
   return true;
 }
 
-function escape(s: string): string {
+function escapeHtml(s: string): string {
   return s.replace(/[&<>"']/g, (c) => {
     const map: Record<string, string> = {
       "&": "&amp;",
@@ -55,7 +55,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const to = import.meta.env.CONTACT_TO_EMAIL || "danijeun@gmail.com";
 
   const ct = request.headers.get("content-type") || "";
-  const isForm = ct.includes("application/x-www-form-urlencoded") || ct.includes("multipart/form-data");
+  const isForm =
+    ct.includes("application/x-www-form-urlencoded") || ct.includes("multipart/form-data");
   const accept = request.headers.get("accept") || "";
   const wantsJson = accept.includes("application/json") && !isForm;
   const redirectBase = wantsJson ? null : "/contact";
@@ -89,7 +90,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       : new Response(null, { status: 303, headers: { Location: "/contact?sent=1" } });
   }
 
-  if (!name || name.length > MAX_NAME) return fail(400, "Name is missing or too long.", redirectBase);
+  if (!name || name.length > MAX_NAME)
+    return fail(400, "Name is missing or too long.", redirectBase);
   if (!email || email.length > MAX_EMAIL || !EMAIL_RE.test(email))
     return fail(400, "Email looks off.", redirectBase);
   if (!message || message.length < 5 || message.length > MAX_MESSAGE)
@@ -104,10 +106,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
 
   const subject = `Website message from ${name}`;
-  const html = `<p><strong>From:</strong> ${escape(name)} &lt;${escape(email)}&gt;</p>
-<p><strong>IP:</strong> ${escape(ip)}</p>
+  const html = `<p><strong>From:</strong> ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p>
+<p><strong>IP:</strong> ${escapeHtml(ip)}</p>
 <hr />
-<p style="white-space:pre-wrap">${escape(message)}</p>`;
+<p style="white-space:pre-wrap">${escapeHtml(message)}</p>`;
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
