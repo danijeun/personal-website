@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import portrait from "../assets/home-portrait.jpg";
 import ProjectCard from "../components/ui/ProjectCard.astro";
+import Timeline from "../components/ui/Timeline.astro";
 import Base from "../layouts/Base.astro";
 import { AREAS, getProjects } from "../lib/projects";
 import { CHAT_ENABLED } from "../lib/site";
@@ -12,21 +13,6 @@ const sections = AREAS.map((area) => ({
   ...area,
   projects: featured.filter((p) => p.data.area === area.name).slice(0, 3),
 }));
-
-const background = [
-  { when: "Now", what: "M.S. in Artificial Intelligence, NJIT", more: "Expected May 2027." },
-  {
-    when: "Summer 2025",
-    what: "GenAI developer intern, Qatar Computing Research Institute",
-    more: "I taught an Arabic language model to use tools.",
-  },
-  { when: "2022 to 2026", what: "B.S. in Data Science, NJIT", more: "Cum laude." },
-  {
-    when: "Off the laptop",
-    what: "Épée, NJIT Men's Fencing",
-    more: "Division I. Captain for two seasons.",
-  },
-];
 ---
 
 <Base>
@@ -61,19 +47,7 @@ const background = [
       </p>
       <a href="/about" class="btn btn-soft">More about me</a>
     </div>
-    <dl>
-      {
-        background.map((b) => (
-          <div>
-            <dt class="t-meta muted">{b.when}</dt>
-            <dd>
-              <strong>{b.what}</strong>
-              <span class="muted">{b.more}</span>
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
+    <Timeline />
   </section>
 
   <div class="wrap work-head">
@@ -176,22 +150,6 @@ const background = [
     max-width: 24rem;
     margin-block: 1rem 1.5rem;
   }
-  dl > div {
-    display: grid;
-    gap: 0.25rem 1.5rem;
-    padding-block: 1.125rem;
-    border-top: 1px solid var(--line);
-  }
-  dl > div:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-  dt {
-    padding-top: 0.125rem;
-  }
-  dd strong {
-    display: block;
-    font-weight: 500;
-  }
   .work-head {
     display: flex;
     flex-wrap: wrap;
@@ -237,9 +195,6 @@ const background = [
     }
     .background {
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    }
-    dl > div {
-      grid-template-columns: 9rem minmax(0, 1fr);
     }
   }
 </style>
