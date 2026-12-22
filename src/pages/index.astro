@@ -45,7 +45,7 @@ const background = [
         src={portrait}
         alt="Daniel Jeun in a navy shirt and earbuds, looking down at the camera."
         widths={[256, 400, 800, 1200]}
-        sizes="(min-width: 48rem) 24rem, 8rem"
+        sizes="(min-width: 48rem) 27rem, 11.5rem"
         loading="eager"
         fetchpriority="high"
       />
@@ -125,10 +125,17 @@ const background = [
 </Base>
 
 <style>
+  /* One scale for the whole page: between sections, between project areas,
+     and from a heading to what it introduces. */
+  .wrap {
+    --section: clamp(4.5rem, 8vw, 7rem);
+    --area: clamp(3.5rem, 5.5vw, 5rem);
+    --inner: 2rem;
+  }
   .intro {
     display: grid;
-    gap: 2rem;
-    padding-block: 2.5rem 3rem;
+    gap: 1.5rem;
+    padding-top: 2rem;
   }
   h1 {
     font-size: clamp(3.25rem, 9.5vw, 8rem);
@@ -146,11 +153,11 @@ const background = [
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-top: 1.75rem;
+    margin-top: var(--inner);
   }
   .portrait {
     order: -1;
-    width: 8rem;
+    width: 11.5rem;
     aspect-ratio: 1;
     overflow: hidden;
     border-radius: 0.5rem;
@@ -162,8 +169,8 @@ const background = [
   }
   .background {
     display: grid;
-    gap: 2.5rem 1.5rem;
-    padding-block: 1.5rem 5rem;
+    gap: var(--inner) 1.5rem;
+    padding-block: var(--section);
   }
   .background p {
     max-width: 24rem;
@@ -193,35 +200,43 @@ const background = [
     gap: 1rem;
   }
   .area {
-    margin-top: 3rem;
+    margin-top: var(--inner);
   }
   .area + .area {
-    margin-top: 5.5rem;
+    margin-top: var(--area);
   }
   .area-head {
     max-width: 36rem;
-    margin-bottom: 1.75rem;
+    margin-bottom: var(--inner);
     text-wrap: pretty;
   }
   .area-head p {
     margin-top: 0.5rem;
   }
   .reach {
-    padding-top: 7.5rem;
+    padding-top: var(--section);
+  }
+  /* Keeps the four buttons on one row on most phones. */
+  @media (max-width: 30rem) {
+    .intro .links {
+      gap: 0.375rem;
+    }
+    .intro .btn {
+      padding-inline: 0.8rem;
+    }
   }
   @media (min-width: 48rem) {
     .intro {
       grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-      padding-block: 4rem 3.5rem;
+      align-items: center;
+      padding-top: 4rem;
     }
     .portrait {
       order: 0;
-      width: clamp(14rem, 26vw, 24rem);
+      width: clamp(15rem, 30vw, 27rem);
     }
     .background {
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      padding-block: 3.5rem 6.5rem;
     }
     dl > div {
       grid-template-columns: 9rem minmax(0, 1fr);
