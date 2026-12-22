@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import headshot from "../assets/headshot.jpg";
+import portrait from "../assets/home-portrait.jpg";
 import ProjectCard from "../components/ui/ProjectCard.astro";
 import Base from "../layouts/Base.astro";
 import { cover } from "../lib/covers";
@@ -47,10 +47,10 @@ const background = [
     </div>
     <div class="portrait">
       <Image
-        src={headshot}
-        alt="Daniel Jeun on a New York street, in a dark jacket, smiling with his mouth full."
-        widths={[320, 640, 960, 1200]}
-        sizes="(min-width: 48rem) 36rem, 14rem"
+        src={portrait}
+        alt="Daniel Jeun in a navy shirt and earbuds, looking down at the camera."
+        widths={[256, 400, 800, 1200]}
+        sizes="(min-width: 48rem) 24rem, 8rem"
         loading="eager"
       />
     </div>
@@ -163,12 +163,10 @@ const background = [
     overflow: hidden;
     border-radius: 0.5rem;
   }
-  /* The photo is a tall street shot, so zoom in on the face and shoulders. */
   .portrait img {
-    width: 150%;
-    max-width: none;
+    display: block;
+    width: 100%;
     height: auto;
-    margin: -21% 0 0 -29%;
   }
   .hero-image {
     display: block;
