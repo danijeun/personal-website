@@ -1,7 +1,9 @@
 ---
-import Cover from "../components/ui/Cover.astro";
+import { Image } from "astro:assets";
+import headshot from "../assets/headshot.jpg";
 import ProjectCard from "../components/ui/ProjectCard.astro";
 import Base from "../layouts/Base.astro";
+import { cover } from "../lib/covers";
 import { AREAS, getProjects } from "../lib/projects";
 
 // The `featured` flag puts a project on this page, `order` sorts it.
@@ -10,137 +12,241 @@ const sections = AREAS.map((area) => ({
   ...area,
   projects: featured.filter((p) => p.data.area === area.name).slice(0, 3),
 }));
-const mosaic = featured.map((p) => p.id).slice(0, 8);
+const hero = cover("home");
+
+const background = [
+  { when: "Now", what: "M.S. in Artificial Intelligence, NJIT", more: "Expected May 2027." },
+  {
+    when: "Summer 2025",
+    what: "GenAI developer intern, Qatar Computing Research Institute",
+    more: "I taught an Arabic language model to use tools.",
+  },
+  { when: "2022 to 2026", what: "B.S. in Data Science, NJIT", more: "Cum laude." },
+  {
+    when: "Off the laptop",
+    what: "Épée, NJIT Men's Fencing",
+    more: "Division I. Captain for two seasons.",
+  },
+];
 ---
 
 <Base>
-  <header class="wrap page-head">
-    <p class="t-meta">Master's student in Artificial Intelligence, NJIT</p>
-    <h1 class="t-hero">I build AI systems and find out where they fail</h1>
-    <p class="lead">
-      I'm Daniel Jeun. I work on retrieval and language models, and I write up every project with
-      the part that broke left in.
-    </p>
-    <div class="cta">
-      <a href="/projects" class="btn btn-soft">View all projects</a>
-      <a href="/about" class="btn btn-plain">About me <span aria-hidden="true">›</span></a>
+  <header class="wrap intro">
+    <div class="intro-text">
+      <h1>Daniel Jeun</h1>
+      <p class="t-section">I build AI systems and find out where they fail.</p>
+      <p class="lead">
+        I'm a Master's student in Artificial Intelligence at NJIT, in Newark.
+      </p>
+      <ul class="links">
+        <li><a href="mailto:danijeun@gmail.com" class="btn btn-solid">Email me</a></li>
+        <li><a href="https://github.com/danijeun" class="btn btn-soft">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/danijeun" class="btn btn-soft">LinkedIn</a></li>
+        <li><a href="/Daniel_Jeun_Resume.pdf" class="btn btn-soft" download>Resume</a></li>
+      </ul>
+    </div>
+    <div class="portrait">
+      <Image
+        src={headshot}
+        alt="Daniel Jeun on a New York street, in a dark jacket, smiling with his mouth full."
+        widths={[320, 640, 960, 1200]}
+        sizes="(min-width: 48rem) 36rem, 14rem"
+        loading="eager"
+      />
     </div>
   </header>
 
   <div class="wrap">
-    <div class="mosaic" aria-hidden="true">
-      {mosaic.map((id) => <Cover id={id} />)}
-    </div>
+    <Image
+      src={hero.src}
+      alt={hero.alt}
+      widths={[800, 1200, 1800, 2400]}
+      sizes="(max-width: 40rem) 160vw, 94vw"
+      quality={78}
+      loading="eager"
+      fetchpriority="high"
+      class="hero-image"
+    />
   </div>
 
-  <section class="wrap statement">
-    <p class="t-meta">Focus</p>
-    <h2 class="t-section">
-      Averages hide the people a system fails. The work I like best is finding those cases and
-      working out why.
-    </h2>
+  <section class="wrap background" aria-labelledby="background">
+    <div>
+      <h2 id="background" class="t-section">A bit about me</h2>
+      <p>
+        Averages hide the people a system fails. The work I like best is finding those cases and
+        working out why.
+      </p>
+      <a href="/about" class="btn btn-soft">More about me</a>
+    </div>
+    <dl>
+      {
+        background.map((b) => (
+          <div>
+            <dt class="t-meta muted">{b.when}</dt>
+            <dd>
+              <strong>{b.what}</strong>
+              <span class="muted">{b.more}</span>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
   </section>
+
+  <div class="wrap work-head">
+    <h2 class="t-hero">Projects</h2>
+    <a href="/projects" class="btn btn-soft">View all projects</a>
+  </div>
 
   {
     sections.map((s) => (
       <section class="wrap area" aria-labelledby={s.slug}>
         <div class="area-head">
-          <h2 id={s.slug} class="t-section">
+          <h3 id={s.slug} class="t-section">
             {s.name}
-          </h2>
+          </h3>
           <p>{s.blurb}</p>
         </div>
         <div class="card-grid">
           {s.projects.map((p) => (
-            <ProjectCard project={p} />
+            <ProjectCard project={p} level="h4" />
           ))}
         </div>
       </section>
     ))
   }
 
-  <section class="wrap statement">
-    <h2 class="t-section">Rather ask than read?</h2>
+  <section class="wrap reach">
+    <h2 class="t-hero">Say hello</h2>
     <p class="lead">
-      The chatbot answers from my own notes and says so when it doesn't know.
+      I'm looking for AI and ML engineering roles, summer and full time. Write to me, or ask the
+      chatbot first. It answers from my own notes and says so when it doesn't know.
     </p>
-    <div class="cta">
-      <a href="/ask" class="btn btn-solid">Ask about me</a>
-      <a href="/contact" class="btn btn-plain">Write to me <span aria-hidden="true">›</span></a>
-    </div>
+    <ul class="links">
+      <li><a href="/contact" class="btn btn-solid">Write to me</a></li>
+      <li><a href="/ask" class="btn btn-soft">Ask the chatbot</a></li>
+    </ul>
   </section>
 </Base>
 
 <style>
-  .cta {
+  .intro {
+    display: grid;
+    gap: 2rem;
+    padding-block: 2.5rem 3rem;
+  }
+  h1 {
+    font-size: clamp(3.25rem, 9.5vw, 8rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+  .intro .t-section {
+    margin-top: 1.5rem;
+  }
+  .lead {
+    max-width: 35rem;
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+    text-wrap: pretty;
+  }
+  .links {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 0.5rem;
-    margin-top: 2rem;
+    margin-top: 1.75rem;
   }
-  .mosaic {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    max-width: 70.5rem;
-    aspect-ratio: 16 / 9;
-    margin-inline: auto;
+  .portrait {
+    order: -1;
+    width: 8rem;
+    aspect-ratio: 1;
     overflow: hidden;
     border-radius: 0.5rem;
   }
-  .mosaic > :global(*) {
-    min-height: 0;
+  /* The photo is a tall street shot, so zoom in on the face and shoulders. */
+  .portrait img {
+    width: 150%;
+    max-width: none;
+    height: auto;
+    margin: -21% 0 0 -29%;
   }
-  .mosaic > :global(:nth-child(1)) {
-    grid-area: 1 / 1 / 3 / 2;
+  .hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
   }
-  .mosaic > :global(:nth-child(2)) {
-    grid-area: 1 / 2 / 2 / 4;
+  .background {
+    display: grid;
+    gap: 2.5rem 1.5rem;
+    padding-block: 6rem;
   }
-  .mosaic > :global(:nth-child(3)) {
-    grid-area: 1 / 4 / 2 / 5;
+  .background p {
+    max-width: 24rem;
+    margin-block: 1rem 1.5rem;
   }
-  .mosaic > :global(:nth-child(4)) {
-    grid-area: 2 / 2 / 4 / 3;
+  dl > div {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    padding-block: 1.125rem;
+    border-top: 1px solid var(--line);
   }
-  .mosaic > :global(:nth-child(5)) {
-    grid-area: 2 / 3 / 3 / 4;
+  dl > div:last-child {
+    border-bottom: 1px solid var(--line);
   }
-  .mosaic > :global(:nth-child(6)) {
-    grid-area: 2 / 4 / 4 / 5;
+  dt {
+    padding-top: 0.125rem;
   }
-  .mosaic > :global(:nth-child(7)) {
-    grid-area: 3 / 1 / 4 / 2;
+  dd strong {
+    display: block;
+    font-weight: 500;
   }
-  .mosaic > :global(:nth-child(8)) {
-    grid-area: 3 / 3 / 4 / 4;
+  .work-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
   }
-  .statement {
-    padding-block: 7.5rem;
-    text-align: center;
-  }
-  .statement .t-section {
-    max-width: 56rem;
-    margin: 1.75rem auto 0;
-  }
-  .statement .lead {
-    max-width: 37rem;
-    margin: 1rem auto 0;
+  .area {
+    margin-top: 3rem;
   }
   .area + .area {
-    margin-top: 7.5rem;
+    margin-top: 5.5rem;
   }
   .area-head {
-    max-width: 44rem;
-    margin: 0 auto 2.25rem;
-    text-align: center;
-    text-wrap: balance;
+    max-width: 36rem;
+    margin-bottom: 1.75rem;
+    text-wrap: pretty;
   }
   .area-head p {
-    margin-top: 1.25rem;
+    margin-top: 0.5rem;
   }
-  .area:last-of-type + .statement {
-    padding-bottom: 0;
+  .reach {
+    padding-top: 7.5rem;
+  }
+  @media (max-width: 40rem) {
+    .hero-image {
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+    }
+  }
+  @media (min-width: 48rem) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      padding-block: 4rem 3.5rem;
+    }
+    .portrait {
+      order: 0;
+      width: clamp(14rem, 26vw, 24rem);
+    }
+    .background {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      padding-block: 7rem;
+    }
+    dl > div {
+      grid-template-columns: 9rem minmax(0, 1fr);
+    }
   }
 </style>

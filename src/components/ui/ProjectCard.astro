@@ -4,13 +4,14 @@ import Cover from "./Cover.astro";
 
 interface Props {
   project: Project;
+  level?: "h3" | "h4";
 }
-const { project } = Astro.props;
+const { project, level: Heading = "h3" } = Astro.props;
 ---
 
 <a href={`/projects/${project.id}`} class="card">
-  <Cover id={project.id} class="card-cover" />
-  <h3 class="t-title">{project.data.title}</h3>
+  <Cover id={project.id} class="card-cover" decorative />
+  <Heading class="t-title">{project.data.title}</Heading>
   <p class="t-meta">
     <span>{project.data.kicker}</span>
     <time datetime={project.data.date.toISOString().slice(0, 7)} class="muted">
@@ -25,14 +26,12 @@ const { project } = Astro.props;
     display: block;
   }
   .card :global(.card-cover) {
-    aspect-ratio: 1;
-    border-radius: 0.5rem;
     transition: opacity 200ms ease;
   }
   .card:hover :global(.card-cover) {
     opacity: 0.85;
   }
-  h3 {
+  .t-title {
     margin-top: 1rem;
   }
   .t-meta {

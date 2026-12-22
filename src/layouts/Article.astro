@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from "astro";
+import Cover from "../components/ui/Cover.astro";
 import FactBox from "../components/ui/FactBox.astro";
 import ProjectCard from "../components/ui/ProjectCard.astro";
 import Sidebar from "../components/ui/Sidebar.astro";
@@ -49,6 +50,10 @@ const facts = [
       <h1 class="t-hero">{title}</h1>
       <p class="lead">{dek}</p>
     </header>
+
+    <div class="wrap">
+      <Cover id={project.id} class="article-cover" eager />
+    </div>
 
     <div class="wrap">
       <div class="column toolbar t-meta">
@@ -133,6 +138,10 @@ const facts = [
 </script>
 
 <style>
+  article :global(.article-cover) {
+    max-width: 30rem;
+    margin: 0 auto 4rem;
+  }
   .tags {
     display: flex;
     flex-wrap: wrap;
