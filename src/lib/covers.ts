@@ -27,7 +27,6 @@ const ALT: Record<string, string> = {
   "lets-play-brisca":
     "Four Spanish cards on a white tablecloth in dappled shade, with oranges and a glass of red wine.",
   "digital-postcards": "A beach with striped parasols and sailing boats under white clouds.",
-  home: "A wide river in the morning, with sailing boats, poplars, a stone bridge and a bank of wildflowers.",
 };
 
 export function cover(id: string): { src: ImageMetadata; alt: string } {
