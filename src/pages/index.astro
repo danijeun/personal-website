@@ -5,6 +5,7 @@ import ProjectCard from "../components/ui/ProjectCard.astro";
 import Base from "../layouts/Base.astro";
 import { cover } from "../lib/covers";
 import { AREAS, getProjects } from "../lib/projects";
+import { CHAT_ENABLED } from "../lib/site";
 
 // The `featured` flag puts a project on this page, `order` sorts it.
 const featured = (await getProjects()).filter((p) => p.data.featured);
@@ -119,12 +120,24 @@ const background = [
   <section class="wrap reach">
     <h2 class="t-hero">Say hello</h2>
     <p class="lead">
-      I'm looking for AI and ML engineering roles, summer and full time. Write to me, or ask the
-      chatbot first. It answers from my own notes and says so when it doesn't know.
+      I'm looking for AI and ML engineering roles, summer and full time. Write to me. I read
+      everything.
+      {
+        CHAT_ENABLED &&
+          "You can also ask the chatbot. It answers from my own notes and says so when it doesn't know."
+      }
     </p>
     <ul class="links">
       <li><a href="/contact" class="btn btn-solid">Write to me</a></li>
-      <li><a href="/ask" class="btn btn-soft">Ask the chatbot</a></li>
+      {
+        CHAT_ENABLED && (
+          <li>
+            <a href="/ask" class="btn btn-soft">
+              Ask the chatbot
+            </a>
+          </li>
+        )
+      }
     </ul>
   </section>
 </Base>

@@ -1,5 +1,6 @@
 ---
 import { AREAS } from "../../lib/projects";
+import { CHAT_ENABLED } from "../../lib/site";
 
 const columns = [
   {
@@ -13,7 +14,7 @@ const columns = [
     title: "Site",
     links: [
       { href: "/about", label: "About" },
-      { href: "/ask", label: "Ask about me" },
+      ...(CHAT_ENABLED ? [{ href: "/ask", label: "Ask about me" }] : []),
       { href: "/contact", label: "Contact" },
       { href: "/Daniel_Jeun_Resume.pdf", label: "Resume (PDF)", download: true },
     ],

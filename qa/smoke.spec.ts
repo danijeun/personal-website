@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { CHAT_ENABLED } from "../src/lib/site";
 
 /**
  * Smoke test per CLAUDE.md section 3: load the homepage, open a project
@@ -70,7 +71,18 @@ test("contact form posts to /api/contact and reports success", async ({ page }) 
   await expect(page.getByRole("status")).toContainText("Got it");
 });
 
+test("nothing links to the chatbot while it is switched off", async ({ page }) => {
+  test.skip(CHAT_ENABLED, "chatbot is on");
+  for (const path of ["/", "/about", "/projects", "/contact"]) {
+    await page.goto(path);
+    await expect(page.locator('a[href^="/ask"]')).toHaveCount(0);
+  }
+  await page.goto("/ask");
+  await page.waitForURL("**/contact");
+});
+
 test("ask widget streams a mocked answer over SSE", async ({ page }) => {
+  test.skip(!CHAT_ENABLED, "chatbot is off, see src/lib/site.ts");
   await page.route("**/api/ask", async (route) => {
     const sse = [
       'event: meta\ndata: {"sources":[{"source":"profile.txt","score":0.9}],"remaining":19}\n\n',
@@ -111,6 +123,7 @@ test("ask widget streams a mocked answer over SSE", async ({ page }) => {
 });
 
 test("ask page renders the composer, starters and disclaimer", async ({ page }) => {
+  test.skip(!CHAT_ENABLED, "chatbot is off, see src/lib/site.ts");
   // Server rendered, so this holds whether or not the island has hydrated.
   await page.goto("/ask");
   await expect(page.locator("#main h1")).toHaveCount(1);

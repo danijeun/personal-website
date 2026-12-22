@@ -1,4 +1,6 @@
 ---
+import { CHAT_ENABLED } from "../../lib/site";
+
 const nav = [
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
@@ -22,7 +24,17 @@ const current = (href: string) => (path.startsWith(href) ? ("page" as const) : u
     </nav>
     <div class="actions">
       <a href="https://github.com/danijeun" class="btn btn-soft wide-only">GitHub</a>
-      <a href="/ask" class="btn btn-solid">Ask about me</a>
+      {
+        CHAT_ENABLED ? (
+          <a href="/ask" class="btn btn-solid">
+            Ask about me
+          </a>
+        ) : (
+          <a href="/contact" class="btn btn-solid">
+            Get in touch
+          </a>
+        )
+      }
       <details class="menu">
         <summary aria-label="Menu">
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">

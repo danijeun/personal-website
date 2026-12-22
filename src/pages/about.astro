@@ -3,6 +3,7 @@ import headshot from "../assets/headshot.jpg";
 import FactBox from "../components/ui/FactBox.astro";
 import Figure from "../components/ui/Figure.astro";
 import Base from "../layouts/Base.astro";
+import { CHAT_ENABLED } from "../lib/site";
 
 const facts = [
   {
@@ -69,10 +70,14 @@ const facts = [
           Off the laptop I fence épée, and I've captained NJIT's Division I team for two seasons.
           It's an unhinged sport and I recommend it.
         </p>
-        <p>
-          The <a href="/ask">chatbot</a> can answer most questions about my background. If it can't, it'll
-          say so, and you can <a href="/contact">write to me</a> instead.
-        </p>
+        {
+          CHAT_ENABLED && (
+            <p>
+              The <a href="/ask">chatbot</a> can answer most questions about my background. If it can't, it'll
+              say so, and you can <a href="/contact">write to me</a> instead.
+            </p>
+          )
+        }
         <FactBox rows={facts} />
       </div>
     </div>
