@@ -160,7 +160,9 @@ test("project tabs filter the list and survive a shared link", async ({ page }) 
 test("degree is current everywhere a visitor reads it", async ({ page }) => {
   for (const path of ["/", "/about"]) {
     await page.goto(path);
-    await expect(page.locator("#main")).toContainText("Master's");
+    await expect(page.locator("#main")).toContainText(
+      /(Master's|M\.S\.) in Artificial Intelligence/,
+    );
     await expect(page.locator("#main")).not.toContainText(/finishing a (B\.S\.|Data Science)|UC3M/);
   }
 });
