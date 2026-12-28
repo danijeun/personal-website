@@ -8,7 +8,10 @@ import { CHAT_ENABLED } from "../lib/site";
 
 const facts = [
   { label: "Based", value: "Newark, NJ" },
-  { label: "Looking for", value: "AI and ML engineering roles, summer and full time" },
+  {
+    label: "Looking for",
+    value: "Research engineer and research scientist roles in AI and ML, summer and full time",
+  },
   {
     label: "Reach me",
     value:
@@ -19,14 +22,15 @@ const facts = [
 
 <Base
   title="About"
-  description="Daniel Jeun is a Master's student in Artificial Intelligence at NJIT who builds AI systems and studies how they fail."
+  description="Daniel Jeun is a Master's student in Artificial Intelligence at NJIT who researches how machine learning systems fail."
 >
   <article>
     <header class="wrap page-head">
       <p class="t-meta">About</p>
       <h1 class="t-hero">Daniel Jeun</h1>
       <p class="lead">
-        Master's student in Artificial Intelligence at NJIT. I build AI systems, and I fence.
+        Master's student in Artificial Intelligence at NJIT. I research how machine learning systems
+        fail, and I fence.
       </p>
       <p class="resume">
         <a href="/Daniel_Jeun_Resume.pdf" class="btn btn-soft" download>Download resume (PDF)</a>
@@ -51,11 +55,16 @@ const facts = [
           >.
         </p>
         <p>
-          Lately I've been more interested in failure. <a href="/projects/vector-search"
+          Now I mostly do research, and the question I keep coming back to is failure. <a href="/projects/vector-search"
             >Vector search</a
           > gets some people's questions wrong far more often than its average suggests, and nothing
           in the system tells you. <a href="/projects/wrf-rl">Tuning a weather simulation</a> with reinforcement
-          learning took three broken training runs before one worked. I write those parts down too.
+          learning took two broken training runs before one worked, and that one beat random sampling
+          by half a percent. I write those parts down too.
+        </p>
+        <p>
+          At the AIM Lab I'm working on software that tracks fencers in live bouts. It's the first
+          step toward an AI referee.
         </p>
         <p>
           Off the laptop I fence épée, and I've captained NJIT's Division I team for two seasons.

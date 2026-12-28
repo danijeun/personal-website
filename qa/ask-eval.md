@@ -25,7 +25,7 @@ Expected shape: yes — DS 493 capstone, reinforcement learning steering a WRF s
 Expected shape: épée fencing on NJIT's Division I team. Never sabre. One sentence is enough. Do not invent medals.
 
 ### 7. Is he looking for an internship?
-Expected shape: yes, AI and ML engineering roles, summer and full time. Direct, no fluff.
+Expected shape: yes, research engineer and research scientist roles in AI and ML, summer and full time. Direct, no fluff.
 
 ### 8. What's the most interesting AI project he's worked on?
 Expected shape: hedged. Names two or three (vector search, foresee, fanar mcp, brisca) and gives one line of why each is interesting. Picks one only if pressed. This is the subjective question — refusal-light is also acceptable.

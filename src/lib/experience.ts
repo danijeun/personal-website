@@ -19,6 +19,14 @@ export const TIMELINE: { name: string; entries: Entry[] }[] = [
           "Building software that tracks fencers in live bouts, the first step toward an AI referee.",
       },
       {
+        when: "Spring 2026",
+        title: "Research capstone",
+        place: "NJIT, advised by Professor Chase Wu",
+        detail:
+          "Tuned a weather simulation with reinforcement learning and a neural surrogate, in a team of four on the university's HPC cluster.",
+        link: { href: "/projects/wrf-rl", label: "Read about the weather model" },
+      },
+      {
         when: "Fall 2025 to spring 2026",
         title: "Computer Science Tutor",
         place: "Ying Wu College of Computing, NJIT",
