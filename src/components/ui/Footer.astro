@@ -50,22 +50,25 @@ const columns = [
       ))
     }
   </div>
-  <p class="muted">Daniel Jeun Valenzuela. Newark, New Jersey.</p>
+  <p class="muted">Daniel Jeun Valenzuela</p>
 </footer>
 
 <style>
   footer {
     margin-top: 8rem;
     padding-block: 4rem 2.5rem;
+    text-align: center;
   }
   .cols {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 2.5rem 1.25rem;
   }
   @media (min-width: 768px) {
     .cols {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   ul {

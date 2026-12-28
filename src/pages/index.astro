@@ -1,7 +1,13 @@
 ---
 import { Image } from "astro:assets";
+import award from "../assets/about/award.jpg";
+import fencing from "../assets/about/fencing.jpg";
+import graduation from "../assets/about/graduation.jpg";
+import presenting from "../assets/about/presenting.jpg";
 import portrait from "../assets/home-portrait.jpg";
+import BigDipper from "../components/ui/BigDipper.astro";
 import ProjectCard from "../components/ui/ProjectCard.astro";
+import StarNav from "../components/ui/StarNav.astro";
 import Timeline from "../components/ui/Timeline.astro";
 import Base from "../layouts/Base.astro";
 import { AREAS, getProjects } from "../lib/projects";
@@ -13,12 +19,23 @@ const sections = AREAS.map((area) => ({
   ...area,
   projects: featured.filter((p) => p.data.area === area.name).slice(0, 3),
 }));
+
+const contents = [
+  { id: "background", text: "About me" },
+  { id: "education", text: "Education" },
+  { id: "athletics", text: "Athletics" },
+  ...AREAS.map((a) => ({ id: a.slug, text: a.name })),
+  { id: "say-hello", text: "Say hello" },
+];
 ---
 
 <Base>
   <header class="wrap intro">
     <div class="intro-text">
-      <h1>Daniel Jeun</h1>
+      <div class="name">
+        <h1>Daniel Jeun</h1>
+        <div class="stars"><BigDipper /></div>
+      </div>
       <ul class="links">
         <li><a href="mailto:danijeun@gmail.com" class="btn btn-solid">Email me</a></li>
         <li><a href="https://github.com/danijeun" class="btn btn-soft">GitHub</a></li>
@@ -31,71 +48,130 @@ const sections = AREAS.map((area) => ({
         src={portrait}
         alt="Daniel Jeun in a navy shirt and earbuds, looking down at the camera."
         widths={[256, 400, 800, 1200]}
-        sizes="(min-width: 48rem) 27rem, 11.5rem"
+        sizes="(min-width: 75rem) 27rem, clamp(11.5rem, 36vw, 20rem)"
         loading="eager"
         fetchpriority="high"
       />
     </div>
   </header>
 
-  <section class="wrap background" aria-labelledby="background">
-    <div>
-      <h2 id="background" class="t-section">A bit about me</h2>
-      <p>
-        I do machine learning research, and I write the code behind it. Averages hide the people a
-        system fails. The work I like best is finding those cases and working out why.
-      </p>
-      <a href="/about" class="btn btn-soft">More about me</a>
+  <div class="guided">
+    <StarNav items={contents} />
+    <section class="wrap background" aria-labelledby="background">
+      <div class="bio">
+        <h2 id="background" class="t-section">A bit about me</h2>
+        <p>
+          I'm from Alcobendas, just outside Madrid. I'll be honest, I came to NJIT for the
+          fencing and the scholarship. The degree was part of the deal. Then I started
+          building models, and somewhere along the way I fell in love with machine
+          learning and AI. I still fence, but I stayed for a Master's.
+        </p>
+        <p>
+          The turning point was a summer in Doha. I was an intern at the Qatar Computing
+          Research Institute, getting an Arabic language model called Fanar to use tools
+          it wasn't built for. I went in as a developer and came out wanting to do
+          research.
+        </p>
+        <p>
+          These days the fencing and the AI share a desk. At NJIT's AIM Lab I'm building
+          software that follows fencers through a live bout, the first step toward an AI
+          referee. Fencers already argue with the human ones, so I know what's coming.
+        </p>
+        <p>
+          What I keep coming back to is how these systems fail. A model can score well
+          overall and still fail the same people every time. I like finding out who they
+          are and why.
+        </p>
+        <a href="/about" class="btn btn-soft">More about me</a>
+        <div class="snaps">
+          <figure>
+            <Image
+              src={fencing}
+              alt="Daniel leaning over his opponent in the middle of an épée bout, both of them off balance."
+              widths={[240, 400, 640, 960]}
+              sizes="(min-width: 75rem) 17rem, (min-width: 48rem) 14rem, 50vw"
+            />
+            <figcaption class="t-meta muted">Mid bout.</figcaption>
+          </figure>
+          <figure>
+            <Image
+              src={presenting}
+              alt="Daniel giving a demo beside a screen that reads: Transform your CSV data into searchable knowledge."
+              widths={[240, 400, 735]}
+              sizes="(min-width: 75rem) 17rem, (min-width: 48rem) 14rem, 50vw"
+            />
+            <figcaption class="t-meta muted">Mid demo. Fewer swords.</figcaption>
+          </figure>
+          <figure>
+            <Image
+              src={award}
+              alt="Daniel smiling on stage in a red student athlete stole, holding the Highlander Academic Award."
+              widths={[240, 400, 640, 900]}
+              sizes="(min-width: 75rem) 17rem, (min-width: 48rem) 14rem, 50vw"
+            />
+            <figcaption class="t-meta muted">Highlander Academic Award. No tie.</figcaption>
+          </figure>
+          <figure>
+            <Image
+              src={graduation}
+              alt="Daniel in his graduation gown holding an NJIT diploma folder, standing between two people who are smiling with him."
+              widths={[240, 400, 645]}
+              sizes="(min-width: 75rem) 17rem, (min-width: 48rem) 14rem, 50vw"
+            />
+            <figcaption class="t-meta muted">Graduation. Found a tie.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <Timeline />
+    </section>
+
+    <div class="wrap work-head">
+      <h2 class="t-hero">Projects</h2>
+      <a href="/projects" class="btn btn-soft">View all projects</a>
     </div>
-    <Timeline />
-  </section>
 
-  <div class="wrap work-head">
-    <h2 class="t-hero">Projects</h2>
-    <a href="/projects" class="btn btn-soft">View all projects</a>
+    {
+      sections.map((s) => (
+        <section class="wrap area" aria-labelledby={s.slug}>
+          <div class="area-head">
+            <h3 id={s.slug} class="t-section">
+              {s.name}
+            </h3>
+            <p>{s.blurb}</p>
+          </div>
+          <div class="card-grid">
+            {s.projects.map((p) => (
+              <ProjectCard project={p} level="h4" />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="wrap reach">
+      <h2 id="say-hello" class="t-hero">Say hello</h2>
+      <p class="lead">
+        I'm looking for research engineer and research scientist roles in AI and ML, summer and full
+        time. Write to me. I read everything.
+        {
+          CHAT_ENABLED &&
+            "You can also ask the chatbot. It answers from my own notes and says so when it doesn't know."
+        }
+      </p>
+      <ul class="links">
+        <li><a href="/contact" class="btn btn-solid">Write to me</a></li>
+        {
+          CHAT_ENABLED && (
+            <li>
+              <a href="/ask" class="btn btn-soft">
+                Ask the chatbot
+              </a>
+            </li>
+          )
+        }
+      </ul>
+    </section>
   </div>
-
-  {
-    sections.map((s) => (
-      <section class="wrap area" aria-labelledby={s.slug}>
-        <div class="area-head">
-          <h3 id={s.slug} class="t-section">
-            {s.name}
-          </h3>
-          <p>{s.blurb}</p>
-        </div>
-        <div class="card-grid">
-          {s.projects.map((p) => (
-            <ProjectCard project={p} level="h4" />
-          ))}
-        </div>
-      </section>
-    ))
-  }
-
-  <section class="wrap reach">
-    <h2 class="t-hero">Say hello</h2>
-    <p class="lead">
-      I'm looking for research engineer and research scientist roles in AI and ML, summer and full
-      time. Write to me. I read everything.
-      {
-        CHAT_ENABLED &&
-          "You can also ask the chatbot. It answers from my own notes and says so when it doesn't know."
-      }
-    </p>
-    <ul class="links">
-      <li><a href="/contact" class="btn btn-solid">Write to me</a></li>
-      {
-        CHAT_ENABLED && (
-          <li>
-            <a href="/ask" class="btn btn-soft">
-              Ask the chatbot
-            </a>
-          </li>
-        )
-      }
-    </ul>
-  </section>
 </Base>
 
 <style>
@@ -106,10 +182,16 @@ const sections = AREAS.map((area) => ({
     --area: clamp(3.5rem, 5.5vw, 5rem);
     --inner: 2rem;
   }
+  /* Phones, tablets and narrow windows: one centred column. */
   .intro {
     display: grid;
+    justify-items: center;
     gap: 1.5rem;
     padding-top: 2rem;
+    text-align: center;
+  }
+  .intro .links {
+    justify-content: center;
   }
   h1 {
     font-size: clamp(3.25rem, 9.5vw, 8rem);
@@ -129,9 +211,18 @@ const sections = AREAS.map((area) => ({
     gap: 0.5rem;
     margin-top: var(--inner);
   }
+  /* As wide as the name, so the constellation centres under it. */
+  .name {
+    width: fit-content;
+    margin-inline: auto;
+  }
+  .stars {
+    width: clamp(13rem, 30vw, 18rem);
+    margin: 1.5rem auto 0;
+  }
   .portrait {
     order: -1;
-    width: 11.5rem;
+    width: clamp(11.5rem, 36vw, 20rem);
     aspect-ratio: 1;
     overflow: hidden;
     border-radius: 0.5rem;
@@ -149,6 +240,27 @@ const sections = AREAS.map((area) => ({
   .background p {
     max-width: 24rem;
     margin-block: 1rem 1.5rem;
+    text-align: justify;
+  }
+  .background p + p {
+    margin-top: 0;
+  }
+  /* Two by two on phones, stacked beside the timeline from tablets up. */
+  .snaps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: 30rem;
+    margin-top: var(--inner);
+  }
+  .snaps img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+  .snaps figcaption {
+    margin-top: 0.625rem;
   }
   .work-head {
     display: flex;
@@ -173,6 +285,13 @@ const sections = AREAS.map((area) => ({
   }
   .reach {
     padding-top: var(--section);
+    text-align: center;
+  }
+  .reach .lead {
+    margin-inline: auto;
+  }
+  .reach .links {
+    justify-content: center;
   }
   /* Keeps the four buttons on one row on most phones. */
   @media (max-width: 30rem) {
@@ -185,16 +304,75 @@ const sections = AREAS.map((area) => ({
   }
   @media (min-width: 48rem) {
     .intro {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      padding-top: 4rem;
-    }
-    .portrait {
-      order: 0;
-      width: clamp(15rem, 30vw, 27rem);
+      padding-top: 3rem;
     }
     .background {
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      column-gap: 3rem;
+    }
+    /* The photos share out whatever height the timeline has, so the column
+       never runs out before it does. */
+    .bio {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .snaps {
+      flex: 1;
+      grid-template-columns: minmax(0, 14rem);
+      align-content: space-between;
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 24rem;
+    }
+  }
+  /* Laptops and up: name on the left, photo on the right, and room for the
+     contents list below. */
+  @media (min-width: 75rem) {
+    .intro {
+      /* The second column is the timeline's below: two thirds of what is left
+         after the contents list (11rem) and the gap (6rem). */
+      grid-template-columns: minmax(0, 1fr) calc((100% - 17rem) * 2 / 3);
+      column-gap: 0;
+      justify-items: start;
+      align-items: center;
+      padding-top: 4rem;
+      text-align: left;
+    }
+    .stars {
+      width: clamp(16rem, 22vw, 19rem);
+    }
+    .name {
+      margin-inline: 0;
+    }
+    .portrait {
+      order: 0;
+      justify-self: center;
+      width: clamp(15rem, 30vw, 27rem);
+    }
+    .background {
+      column-gap: 6rem;
+    }
+    .snaps {
+      grid-template-columns: minmax(0, 17rem);
+    }
+    .guided {
+      position: relative;
+      max-width: 90rem;
+      margin-inline: auto;
+      padding-left: 11rem;
+    }
+    /* Back out of the list's column, so this is centred on the page. */
+    .guided > .reach {
+      width: auto;
+      margin-left: -11rem;
+    }
+    .guided > :global(.star-nav) {
+      position: absolute;
+      inset: var(--guide-top) auto 0 var(--gutter);
+      z-index: 1;
+      width: 9rem;
+      --guide-top: clamp(4.5rem, 8vw, 7rem);
     }
   }
 </style>
