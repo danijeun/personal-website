@@ -193,6 +193,17 @@
   font-size: 1.0625rem;
   line-height: 1.6;
 }
+/* Running text on the about and project pages, not labels or captions. */
+article .prose > p,
+article .prose > :is(ul, ol) > li,
+article .prose aside p,
+article .prose .detail {
+  text-align: justify;
+}
+/* Long paths and commands may split, or they'd leave a hole in the line above. */
+article .prose p code {
+  word-break: break-all;
+}
 .prose h2 {
   margin-top: 3.5rem;
   font-size: clamp(1.625rem, 2.6vw, 2rem);

@@ -187,3 +187,200 @@ test("the resume downloads from the about page", async ({ page }) => {
   await page.getByRole("link", { name: /download resume/i }).click();
   expect((await download).suggestedFilename()).toBe("Daniel_Jeun_Resume.pdf");
 });
+
+test("dates are months and years, never semesters", async ({ page }) => {
+  for (const path of ["/", "/about", "/projects/fanar-mcp", "/projects/heirloom"]) {
+    await page.goto(path);
+    await expect(page.locator("#main")).not.toContainText(
+      /(spring|summer|fall|autumn|winter)( of)? 20\d\d/i,
+    );
+  }
+  await page.goto("/");
+  const tutor = page.locator(".timeline li", { hasText: "Computer Science Tutor" });
+  await expect(tutor).toContainText("Sep 2025 to May 2026");
+  await expect(page.locator(".timeline li").first()).toContainText("RUBICON");
+  await expect(page.locator("footer")).not.toContainText("Newark");
+  const school = page.locator(".timeline li", { hasText: "Greenwich School, Alcobendas, Spain" });
+  await expect(school).toHaveCount(2);
+});
+
+test("the constellation is drawn, and stands still with reduced motion", async ({ page }) => {
+  const animations = () =>
+    page.evaluate(
+      () =>
+        document
+          .getAnimations()
+          .filter((a) => a instanceof CSSAnimation && /dipper/.test(a.animationName)).length,
+    );
+  await page.goto("/");
+  await expect(page.locator(".dipper circle")).toHaveCount(7);
+  await expect(page.locator(".dipper line")).toHaveCount(7);
+  expect(await animations()).toBeGreaterThan(0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".dipper circle").last()).toBeVisible();
+  expect(await animations()).toBe(0);
+});
+
+for (const width of [320, 393, 744, 820, 1032, 1180]) {
+  test(`the photo and constellation are centred at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [path, selectors] of [
+      ["/", [".portrait", ".dipper", ".intro .links"]],
+      ["/about", ["main figure img"]],
+    ] as const) {
+      await page.goto(path);
+      for (const selector of selectors) {
+        const off = await page.locator(selector).evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          return Math.abs(box.left + box.width / 2 - document.documentElement.clientWidth / 2);
+        });
+        expect(off, `${path} ${selector}`).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+}
+
+for (const width of [320, 393, 820, 1200, 1440, 1920]) {
+  test(`Say hello and the footer are centred at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const off = await page.evaluate(() => {
+      const middle = document.documentElement.clientWidth / 2;
+      const inkOffset = (selector: string) => {
+        const range = document.createRange();
+        const rects = [...document.querySelectorAll(selector)].flatMap((el) => {
+          range.selectNodeContents(el);
+          return [...range.getClientRects()].filter((r) => r.width > 0);
+        });
+        const left = Math.min(...rects.map((r) => r.left));
+        const right = Math.max(...rects.map((r) => r.right));
+        return Math.abs((left + right) / 2 - middle);
+      };
+      return ["#say-hello", ".reach .links a", "footer .cols", "footer p"].map(inkOffset);
+    });
+    for (const px of off) expect(px).toBeLessThanOrEqual(2);
+  });
+}
+
+test("the constellation and buttons sit centred under the name", async ({ page }) => {
+  for (const width of [320, 820, 1200, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const off = await page.evaluate(() => {
+      const middle = (selector: string) => {
+        const boxes = [...document.querySelectorAll(selector)].map((e) =>
+          e.getBoundingClientRect(),
+        );
+        const left = Math.min(...boxes.map((b) => b.left));
+        return (left + Math.max(...boxes.map((b) => b.right))) / 2;
+      };
+      const name = middle(".intro h1");
+      return [".dipper", ".intro .links a"].map((s) => Math.abs(middle(s) - name));
+    });
+    for (const px of off) expect(px, `at ${width}px`).toBeLessThanOrEqual(1);
+  }
+});
+
+test("the contents list follows the reader", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of ["/", "/projects/vector-search"]) {
+    await page.goto(path);
+    const links = page.locator("[data-toc] a");
+    const current = page.locator("[data-toc] a[aria-current]");
+    const total = await links.count();
+    await expect(current).toHaveText(await links.first().innerText());
+    // Every entry points at a heading that exists.
+    for (const href of await links.evaluateAll((els) => els.map((e) => e.getAttribute("href"))))
+      await expect(page.locator(`[id="${href?.slice(1)}"]`)).toHaveCount(1);
+
+    await links.nth(2).click();
+    await expect(current).toHaveText(await links.nth(2).innerText());
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await expect(current).toHaveText(await links.last().innerText());
+    await expect(page.locator("[data-toc] a[data-passed]")).toHaveCount(total - 1);
+  }
+});
+
+test("four photos load under the about me text", async ({ page }) => {
+  await page.goto("/");
+  const photos = page.locator(".snaps img");
+  await expect(photos).toHaveCount(4);
+  for (const photo of await photos.all()) {
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toHaveAttribute("alt", /Daniel/);
+    await expect
+      .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+});
+
+test("the portrait is centred over the timeline on laptops", async ({ page }) => {
+  for (const width of [1200, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const gap = await page.evaluate(() => {
+      const middle = (el: Element | null) => {
+        const box = el?.getBoundingClientRect();
+        return box ? box.left + box.width / 2 : Number.NaN;
+      };
+      return (
+        middle(document.querySelector(".portrait")) -
+        middle(document.querySelector(".background > :last-child"))
+      );
+    });
+    expect(Math.abs(gap)).toBeLessThan(2);
+  }
+});
+
+test("the photos line up and run as far down as the timeline", async ({ page }) => {
+  for (const width of [820, 1200, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const left = await page.evaluate(() => {
+      const bottom = (s: string) => document.querySelector(s)?.getBoundingClientRect().bottom;
+      return (
+        (bottom(".timeline > :last-child") ?? Number.NaN) -
+        (bottom(".snaps figure:last-child") ?? Number.NaN)
+      );
+    });
+    expect(Math.abs(left)).toBeLessThan(2);
+    const edges = await page
+      .locator(".snaps figure")
+      .evaluateAll((all) => all.map((f) => Math.round(f.getBoundingClientRect().left)));
+    expect(new Set(edges).size).toBe(1);
+  }
+});
+
+test("the constellation draws again each time it comes back on screen", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.evaluate(() => {
+    const w = window as unknown as { draws: number };
+    w.draws = 0;
+    document.addEventListener("animationstart", (e) => {
+      if (e.target === document.querySelector(".dipper line")) w.draws++;
+    });
+  });
+  const draws = () => page.evaluate(() => (window as unknown as { draws: number }).draws);
+  const first = await draws();
+  for (const round of [1, 2]) {
+    await page.evaluate(() => scrollTo({ top: 1500, behavior: "instant" }));
+    await expect(page.locator(".dipper")).toHaveClass(/away/);
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await expect(page.locator(".dipper")).not.toHaveClass(/away/);
+    await expect.poll(draws).toBeGreaterThanOrEqual(first + round);
+  }
+});
+
+test("the about and project text is justified", async ({ page }) => {
+  for (const path of ["/about", "/projects/vector-search"]) {
+    await page.goto(path);
+    const aligned = await page
+      .locator("article .prose > p, article .prose aside p")
+      .evaluateAll((all) => all.map((p) => getComputedStyle(p).textAlign));
+    expect(aligned.length).toBeGreaterThan(3);
+    expect(new Set(aligned)).toEqual(new Set(["justify"]));
+  }
+});

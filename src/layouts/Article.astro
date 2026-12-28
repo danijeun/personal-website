@@ -108,33 +108,7 @@ const facts = [
 </Base>
 
 <script>
-  // Marks the section being read in the contents list.
-  document.addEventListener("astro:page-load", () => {
-    const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc] a")];
-    const targets = links.flatMap((a) => document.getElementById(a.hash.slice(1)) ?? []);
-    if (!targets.length) return;
-    let queued = false;
-    const update = () => {
-      queued = false;
-      let active = targets[0];
-      for (const t of targets) if (t.getBoundingClientRect().top < 160) active = t;
-      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-      if (atEnd) active = targets[targets.length - 1];
-      for (const a of links) {
-        if (a.hash === `#${active.id}`) a.setAttribute("aria-current", "true");
-        else a.removeAttribute("aria-current");
-      }
-    };
-    const onScroll = () => {
-      if (!queued) requestAnimationFrame(update);
-      queued = true;
-    };
-    addEventListener("scroll", onScroll, { passive: true });
-    document.addEventListener("astro:before-swap", () => removeEventListener("scroll", onScroll), {
-      once: true,
-    });
-    update();
-  });
+  import "../lib/scroll-spy";
 </script>
 
 <style>

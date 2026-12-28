@@ -11,7 +11,7 @@ const { level: Heading = "h3" } = Astro.props;
   {
     TIMELINE.map((group) => (
       <section>
-        <Heading class="group t-title">{group.name}</Heading>
+        <Heading id={group.name.toLowerCase()} class="group t-title">{group.name}</Heading>
         <ol>
           {group.entries.map((e) => (
             <li>
@@ -20,6 +20,16 @@ const { level: Heading = "h3" } = Astro.props;
                 <p class="title">{e.title}</p>
                 <p class="muted">{e.place}</p>
                 {e.detail && <p class="detail">{e.detail}</p>}
+                {e.results && (
+                  <ul class="results">
+                    {e.results.map(([year, result]) => (
+                      <li>
+                        <span class="muted">{year}</span>
+                        <span>{result}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {e.link && (
                   <a class="more" href={e.link.href}>
                     {e.link.label}
@@ -37,6 +47,7 @@ const { level: Heading = "h3" } = Astro.props;
 <style>
   .timeline {
     display: grid;
+    align-content: start;
     gap: 2.5rem;
   }
   .timeline .group {
@@ -48,14 +59,14 @@ const { level: Heading = "h3" } = Astro.props;
     padding: 0;
     list-style: none;
   }
-  li {
+  ol > li {
     display: grid;
     gap: 0.25rem 1.5rem;
     margin: 0;
     padding-block: 1.125rem;
     border-top: 1px solid var(--line);
   }
-  li:last-child {
+  ol > li:last-child {
     border-bottom: 1px solid var(--line);
   }
   li p {
@@ -78,6 +89,20 @@ const { level: Heading = "h3" } = Astro.props;
     margin-top: 0.5rem;
     text-wrap: pretty;
   }
+  .results {
+    display: grid;
+    gap: 0.375rem;
+    max-width: 36rem;
+    margin: 0.625rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .results li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
   .more {
     display: inline-block;
     margin-top: 0.5rem;
@@ -85,7 +110,7 @@ const { level: Heading = "h3" } = Astro.props;
     text-underline-offset: 0.2em;
   }
   @media (min-width: 48rem) {
-    li {
+    ol > li {
       grid-template-columns: 11rem minmax(0, 1fr);
     }
   }

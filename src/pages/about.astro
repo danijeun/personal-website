@@ -41,40 +41,73 @@ const facts = [
         <div class="portrait">
           <Figure src={headshot} alt="Daniel Jeun, looking at the camera." />
         </div>
+        <h2>How I ended up here</h2>
         <p>
-          I'm Daniel. I'm doing a Master's in Artificial Intelligence at the New Jersey Institute of
-          Technology, and I expect to finish in May 2027. I stayed on after my B.S. in Data Science,
-          which I finished here in May 2026.
+          I'm Daniel. I grew up in Alcobendas, just outside Madrid, and in 2022 I moved to New
+          Jersey because a university offered me a scholarship to fence. The plan was swords
+          first, degree second. The degree was the salad that comes with the steak.
         </p>
         <p>
-          The work I like best starts where the documentation ends. In the summer of 2025 I interned
-          at the Qatar Computing Research Institute, on Fanar, an Arabic language model that couldn't
-          call tools. I spent the first weeks looking for a library that fixed that. There wasn't
-          one, so I taught it with prompts instead. That became <a href="/projects/fanar-mcp"
-            >Fanar MCP</a
-          >.
+          Then I tried the salad. I finished a B.S. in Data Science in May 2026, and instead of
+          going home I signed up for a Master's in Artificial Intelligence. I should be done in
+          May 2027. I also thought I'd be done in 2026.
+        </p>
+        <h2>The summer I got hooked</h2>
+        <p>
+          In 2025 I interned at the Qatar Computing Research Institute, in Doha, in summer, on
+          purpose. My job was to get an Arabic language model called Fanar to use outside tools.
+          I spent the first weeks looking for a library that did it. There wasn't one.
+          Retraining the model was the next idea, and we didn't have the computing power for
+          that either, so I taught it with prompts.
         </p>
         <p>
-          Now I mostly do research, and the question I keep coming back to is failure. <a href="/projects/vector-search"
-            >Vector search</a
-          > gets some people's questions wrong far more often than its average suggests, and nothing
-          in the system tells you. <a href="/projects/wrf-rl">Tuning a weather simulation</a> with reinforcement
-          learning took two broken training runs before one worked, and that one beat random sampling
-          by half a percent. I write those parts down too.
+          I started with long, careful prompts, and they made it hallucinate more. The short
+          ones worked. I've been trying to apply that to conversation ever since. It wasn't a
+          big discovery, but I hadn't found anyone who'd done it for Fanar, and I felt useful.
+          That's the feeling I've been chasing since. The result is
+          <a href="/projects/fanar-mcp">Fanar MCP</a>, and its Arabic is still much better than
+          mine.
+        </p>
+        <h2>What I do now</h2>
+        <p>
+          I look for the people a system fails. Averages are too polite to mention them.
+          <a href="/projects/vector-search">Vector search</a> gets some people's questions wrong
+          far more often than its average suggests, and nothing in the system tells you.
+          Akhilesh Kocherla and I measured that, came up with a theory about why, and tested it.
+          The theory was wrong. It's in the report anyway.
         </p>
         <p>
-          At the AIM Lab I'm working on software that tracks fencers in live bouts. It's the first
-          step toward an AI referee.
+          Machines also do exactly what you ask, which is worse than it sounds. When my team
+          trained an agent to <a href="/projects/wrf-rl">tune a weather simulation</a>, we paid
+          it a bonus for exploring, and it spent eight of its fifteen simulations in the worst
+          part of the map. It earned that bonus. I've been reading a lot about AI safety since,
+          mostly misalignment, because I'd like to understand that problem in systems where the
+          stakes are higher than a cloud.
         </p>
         <p>
-          I'm also reading a lot about AI safety, mostly misalignment. In the weather project we paid
-          the agent a bonus for exploring, and it spent eight of fifteen simulations in the worst part
-          of the map. It did what the reward said. I'd like to understand that problem in systems
-          where the stakes are higher than a cloud.
+          At NJIT's AIM Lab I'm working on software that tracks fencers in live bouts, the first
+          step toward an AI referee. What I can't fix on the strip, I get to work on from
+          outside it. In January 2027 I'm also joining RUBICON, an Office of Naval Research
+          project in Professor Senjuti Basu Roy's lab. It uses generative AI to help people
+          write clearer reports while they fill them in. Anyone who has read a report will see
+          the need.
+        </p>
+        <h2>Away from the laptop</h2>
+        <p>
+          I fence épée, and I've captained NJIT's Division I team for two seasons. The whole
+          sport fits in one sentence: hit the other person and try not to get hit back. I've also fenced
+          for Spain at the World and European Championships. My results are below, 42nd place
+          included. It's an unhinged sport and I recommend it.
         </p>
         <p>
-          Off the laptop I fence épée, and I've captained NJIT's Division I team for two seasons.
-          It's an unhinged sport and I recommend it.
+          When I'm not doing that I build things nobody asked for. One was
+          <a href="/projects/lets-play-brisca">a Spanish card game</a>, made in 48 hours with a
+          deck I drew myself. I taught the computer to count trump cards, and it used that to bait one out of me.
+        </p>
+        <p>
+          And I love pizza. I'd call it a hobby, but you can quit a hobby. Living this close to
+          New York hasn't helped. If you have a research problem or a pizzeria I should know
+          about, <a href="/contact">write to me</a>.
         </p>
         {
           CHAT_ENABLED && (

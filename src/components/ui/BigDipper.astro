@@ -1,0 +1,121 @@
+---
+// Traced from the painted constellation on Daniel's LinkedIn banner.
+// x, y and diameter on a 997 by 513 canvas, far left star first. The stars
+// are drawn larger than on the banner so they still read at phone size.
+const STARS = {
+  alkaid: [30, 483, 40],
+  mizar: [224, 311, 38],
+  alioth: [386, 295, 42],
+  megrez: [586, 261, 34],
+  phecda: [711, 378, 38],
+  dubhe: [896, 30, 35],
+  merak: [967, 220, 37],
+} as const;
+type Star = keyof typeof STARS;
+const LINES: [Star, Star][] = [
+  ["alkaid", "mizar"],
+  ["mizar", "alioth"],
+  ["alioth", "megrez"],
+  ["megrez", "phecda"],
+  ["megrez", "dubhe"],
+  ["phecda", "merak"],
+  ["dubhe", "merak"],
+];
+const SECONDS = 1.5;
+
+// A star lights up when a point crossing left to right would reach it.
+const [left, right] = [STARS.alkaid[0], STARS.merak[0]];
+const reachedAt = (s: Star) => ((STARS[s][0] - left) / (right - left)) * SECONDS;
+
+const stars = (Object.keys(STARS) as Star[]).map((s) => {
+  const [cx, cy, d] = STARS[s];
+  return { cx, cy, r: d / 2, style: `--at:${reachedAt(s).toFixed(2)}s` };
+});
+const lines = LINES.map(([a, b]) => {
+  const [[x1, y1], [x2, y2]] = [STARS[a], STARS[b]];
+  const lasts = Math.max(0.25, reachedAt(b) - reachedAt(a));
+  return {
+    x1,
+    y1,
+    x2,
+    y2,
+    style: `--at:${reachedAt(a).toFixed(2)}s;--lasts:${lasts.toFixed(2)}s`,
+  };
+});
+---
+
+<svg class="dipper" viewBox="0 0 997 513" aria-hidden="true">
+  {lines.map((l) => <line {...l} pathLength="1" />)}
+  {stars.map((s) => <circle {...s} />)}
+</svg>
+
+<script>
+  // Draws the constellation again each time it comes back on screen: "away"
+  // blanks it once it is fully out of view, and dropping it restarts the CSS.
+  document.addEventListener("astro:page-load", () => {
+    const dipper = document.querySelector(".dipper");
+    if (!dipper) return;
+    new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) dipper.classList.add("away");
+        else if (entry.intersectionRatio >= 0.4) dipper.classList.remove("away");
+      },
+      // The sticky header covers the top 4rem, so that strip counts as hidden.
+      { threshold: [0, 0.4], rootMargin: "-64px 0px 0px" },
+    ).observe(dipper);
+  });
+</script>
+
+<style>
+  .dipper {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  /* No non-scaling-stroke here: with pathLength it makes lines finish early. */
+  line {
+    stroke: currentColor;
+    stroke-opacity: 0.45;
+    stroke-width: 5;
+  }
+  circle {
+    fill: currentColor;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  /* The finished drawing is the default, so it shows even if nothing animates. */
+  @media (prefers-reduced-motion: no-preference) {
+    line {
+      animation: dipper-draw var(--lasts) linear calc(0.2s + var(--at)) backwards;
+    }
+    circle {
+      animation: dipper-star 400ms ease-out calc(0.2s + var(--at)) backwards;
+    }
+    .away line,
+    .away circle {
+      animation: none;
+      opacity: 0;
+    }
+  }
+  @keyframes dipper-draw {
+    from {
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes dipper-star {
+    from {
+      opacity: 0;
+      transform: scale(0.2);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(1.35);
+    }
+  }
+</style>
